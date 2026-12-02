@@ -165,10 +165,10 @@ export const onRequestPost = async ({ request, env }: Ctx) => {
   const rlKey = `rl:${ip}:${hour}`;
   try {
     const count = Number((await env.ENQUIRIES.get(rlKey)) ?? 0);
-    if (count >= RATE_LIMIT) return fail("Too many submissions. Please email ajay.rajnikanth@gmail.com instead.", 429);
+    if (count >= RATE_LIMIT) return fail("Too many submissions. Please email hello@buildintersect.com instead.", 429);
     await env.ENQUIRIES.put(rlKey, String(count + 1), { expirationTtl: 3600 });
   } catch {
-    return fail("We could not take this right now. Please email ajay.rajnikanth@gmail.com instead.", 503);
+    return fail("We could not take this right now. Please email hello@buildintersect.com instead.", 503);
   }
 
   const id = `${new Date().toISOString()}-${crypto.randomUUID().slice(0, 8)}`;
@@ -190,7 +190,7 @@ export const onRequestPost = async ({ request, env }: Ctx) => {
       metadata: { name: clean.name, company: clean.company, by: submittedBy },
     });
   } catch {
-    return fail("We could not take this right now. Please email ajay.rajnikanth@gmail.com instead.", 503);
+    return fail("We could not take this right now. Please email hello@buildintersect.com instead.", 503);
   }
 
   return isForm ? redirect("/contact/thanks/") : json({ ok: true, id });

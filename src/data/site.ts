@@ -16,7 +16,7 @@ export const site = {
     geo: { latitude: 11.0168, longitude: 76.9558 },
   },
   areaServed: ["India", "Worldwide"],
-  email: "ajay.rajnikanth@gmail.com",
+  email: "hello@buildintersect.com",
   hiringEmail: "hiring@buildintersect.com",
   linkedin: "https://www.linkedin.com/in/ajay-rajnikanth/",
   github: "https://github.com/raikan10",
@@ -282,7 +282,7 @@ export const faqs = [
   },
   {
     q: "How do I get started?",
-    a: "Send a short note through the contact page, or email ajay.rajnikanth@gmail.com, with the one task that costs your team the most hours. You will get a reply from Ajay directly.",
+    a: "Send a short note through the contact page, or email hello@buildintersect.com, with the one task that costs your team the most hours. You will get a reply from Ajay directly.",
   },
 ];
 
