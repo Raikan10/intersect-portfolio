@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Slats from "../components/Slats.astro";
-import AsciiMark from "../components/AsciiMark.astro";
+import MatterField from "../components/MatterField.astro";
 import { site, proof, heroPhrases, people, symptoms, method, industries, functions, faqs, founder } from "../data/site";
 import { faqGraph } from "../lib/schema";
 import { getWork, getInsights } from "../lib/markdown";
@@ -137,7 +137,8 @@ const rows = industries.map((ind) => ({
       </div>
     </section>
 
-    <section class="section section--night on-dark" id="founder" aria-labelledby="founder-h">
+    <section class="section section--night on-dark section--matter" id="founder" aria-labelledby="founder-h">
+      <MatterField class="founder__field" cell={9} />
       <div class="wrap">
         <div class="sec-head">
           <span class="label">Why Intersect</span>
@@ -149,7 +150,6 @@ const rows = industries.map((ind) => ({
             <p>In both, it only paid off where someone first fixed how the work moved. Intersect exists to do that, properly, for companies of any size.</p>
           </blockquote>
           <div class="founder__right">
-          <AsciiMark class="founder__art" cell={13} />
           <div class="founder__sig">
             <b>{founder.name}</b>
             <span>Founder. Software engineer, operator and IESE MBA.</span>

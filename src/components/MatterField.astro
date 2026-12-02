@@ -1,0 +1,15 @@
+---
+// Matter-form style ASCII field with the Intersect mark inside it.
+interface Props { class?: string; cell?: number }
+const { class: cls, cell = 9 } = Astro.props;
+---
+<canvas class:list={["matter", cls]} data-cell={cell} aria-hidden="true"></canvas>
+
+<script>
+  import { matterField } from "../scripts/matter.js";
+  document.querySelectorAll<HTMLCanvasElement>("canvas.matter").forEach((c) => {
+    if (c.dataset.ready) return;
+    c.dataset.ready = "1";
+    matterField(c, { cell: Number(c.dataset.cell) || 9 });
+  });
+</script>
