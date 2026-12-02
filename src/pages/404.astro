@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import AsciiMark from "../components/AsciiMark.astro";
 ---
 <BaseLayout title="Page not found" description="This page does not exist." noindex>
   <main class="wrap">
@@ -10,13 +11,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         <p>This page does not exist. It may have moved with the redesign. Agents can start from <a class="link" href="/llms.txt">llms.txt</a>.</p>
         <div class="actions"><a class="btn btn--blue ix-notch" href="/">Back to the start</a><a class="btn btn--ghost" href="/work/">See the work</a></div>
       </div>
-      <canvas id="ascii" aria-hidden="true"></canvas>
+      <AsciiMark class="void__art" cell={11} />
     </section>
   </main>
 </BaseLayout>
-
-<script>
-  import { asciiMark } from "../scripts/ascii.js";
-  const c = document.getElementById("ascii") as HTMLCanvasElement | null;
-  if (c) asciiMark(c, 11);
-</script>

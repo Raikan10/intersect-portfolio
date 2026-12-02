@@ -305,3 +305,12 @@ a { color: inherit; }
 a.proof__item { text-decoration: none; color: inherit; transition: background-color 0.32s var(--ix-ease); }
 a.proof__item:hover { background: rgba(255, 255, 255, 0.04); }
 a.proof__item:hover span { color: #fff; }
+
+/* spinning ASCII mark */
+.ascii { display: block; aspect-ratio: 1; width: 100%; }
+.founder__right { display: grid; gap: 32px; }
+.founder__art { max-width: 300px; color: #ffffff; justify-self: start; }
+.close--art { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 48px; align-items: center; }
+.close__art { color: #ffffff; }
+.void__art { color: var(--cobalt); max-width: 420px; justify-self: center; }
+@media (max-width: 860px) { .close--art { grid-template-columns: minmax(0, 1fr); } .close__art, .founder__art { max-width: 220px; } }

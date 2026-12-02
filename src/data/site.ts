@@ -48,6 +48,14 @@ export const founder = {
   ],
 };
 
+// Results under the hero. Each links to the case study that backs it.
+// Shown on the home page, in llms.txt and in /index.md.
+export const proof = [
+  { value: "1,100+ hours", label: "A year saved on daily device checks at a distributor", work: "activation-check-runner" },
+  { value: "₹16 lakh", label: "A year of claims work automated at a retail chain", work: "brand-claims-automation" },
+  { value: "₹13 lakh", label: "In new bookings for a dental practice (£12,000)", work: "dental-ai-receptionist" },
+];
+
 // Who we work with. Half enterprise, half founder-led.
 export const people = [
   {

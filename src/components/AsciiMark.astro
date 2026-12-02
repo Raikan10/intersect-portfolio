@@ -1,0 +1,15 @@
+---
+// The spinning ASCII Intersect mark. Colour comes from CSS `color` on .ascii.
+interface Props { class?: string; cell?: number; rotate?: boolean }
+const { class: cls, cell = 11, rotate = true } = Astro.props;
+---
+<canvas class:list={["ascii", cls]} data-cell={cell} data-rotate={rotate ? "1" : "0"} aria-hidden="true"></canvas>
+
+<script>
+  import { asciiMark } from "../scripts/ascii.js";
+  document.querySelectorAll<HTMLCanvasElement>("canvas.ascii").forEach((c) => {
+    if (c.dataset.ready) return;
+    c.dataset.ready = "1";
+    asciiMark(c, { cell: Number(c.dataset.cell) || 11, rotate: c.dataset.rotate === "1" });
+  });
+</script>

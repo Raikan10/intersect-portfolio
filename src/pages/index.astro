@@ -1,7 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Slats from "../components/Slats.astro";
-import { site, heroPhrases, people, symptoms, method, industries, functions, faqs, founder } from "../data/site";
+import AsciiMark from "../components/AsciiMark.astro";
+import { site, proof, heroPhrases, people, symptoms, method, industries, functions, faqs, founder } from "../data/site";
 import { faqGraph } from "../lib/schema";
 import { getWork, getInsights } from "../lib/markdown";
 
@@ -34,9 +35,7 @@ const rows = industries.map((ind) => ({
       </div>
       <div class="proof">
         <div class="wrap">
-          <a class="proof__item" href="/work/activation-check-runner/"><b>1,100+ hours</b><span>A year saved on daily device checks at a distributor</span></a>
-          <a class="proof__item" href="/work/brand-claims-automation/"><b>₹16 lakh</b><span>A year of claims work automated at a retail chain</span></a>
-          <a class="proof__item" href="/work/dental-ai-receptionist/"><b>₹13 lakh</b><span>In new bookings for a dental practice (£12,000)</span></a></div>
+          {proof.map((p) => <a class="proof__item" href={`/work/${p.work}/`}><b>{p.value}</b><span>{p.label}</span></a>)}</div>
       </div>
     </section>
 
@@ -149,10 +148,13 @@ const rows = industries.map((ind) => ({
             <p>I have seen AI from both sides: inside larger organisations, and running IT and operations across my family's group of businesses.</p>
             <p>In both, it only paid off where someone first fixed how the work moved. Intersect exists to do that, properly, for companies of any size.</p>
           </blockquote>
+          <div class="founder__right">
+          <AsciiMark class="founder__art" cell={10} />
           <div class="founder__sig">
             <b>{founder.name}</b>
             <span>Founder. Software engineer, operator and IESE MBA.</span>
             <div class="actions"><a class="btn btn--ghost" href="/about/">More about us</a></div>
+          </div>
           </div>
         </div>
       </div>

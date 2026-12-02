@@ -1,6 +1,6 @@
 // llms.txt (https://llmstxt.org): a short, link-first map of the site for LLMs.
 import type { APIRoute } from "astro";
-import { site, services, faqs } from "../data/site";
+import { site, services, faqs, proof, heroPhrases } from "../data/site";
 import { getWork, getInsights, agentIntroMd } from "../lib/markdown";
 
 export const GET: APIRoute = async () => {
@@ -11,15 +11,22 @@ export const GET: APIRoute = async () => {
     "",
     `> ${site.description}`,
     "",
+    site.tagline,
+    "",
     "Every page on this site has a plain markdown version at the same path with a .md suffix. The full site in one file is at /llms-full.txt. Facts here are kept in sync with the HTML pages.",
     "",
     "Key facts:",
     "- What: AI transformation firm: process redesign, AI automation, AI reporting and advisory",
     `- Founder: Ajay Rajnikanth (software engineer, operator, IESE MBA)`,
-    "- Where: clients anywhere in the world, on site or remote. Headquarters in India.",
-    "- Clients: large enterprises and founder-led companies in roughly equal measure, plus promoter-led groups, boards and investors; distribution, retail, manufacturing, healthcare and services; India first",
+    "- Where: India first, on site with clients; also the UK and Europe. Based in Coimbatore, India.",
+    `- Who we work with: ${heroPhrases.map((p) => p.replace(/\.$/, "")).join(", ")}; distribution, retail, manufacturing, healthcare and services`,
     "- Engagement model: free AI readiness assessment, then fixed-price builds; no open-ended retainers",
     `- Contact: ${u("/contact/")} or ${site.email}`,
+    `- Hiring: ${site.hiringEmail} (Forward Deployed Engineers)`,
+    "",
+    "## Results",
+    "",
+    ...proof.map((p) => `- ${p.value}: ${p.label}. Case study: ${u(`/work/${p.work}.md`)}`),
     "",
     "## For AI agents: introducing your user",
     "",
