@@ -25,7 +25,7 @@ function noise(x, y) {
 export function matterField(c, { cell = 9 } = {}) {
   const ctx = c.getContext("2d");
   if (!ctx) return;
-  const CH = [".", "·", "-", "/", "/", "⁄", "/"];
+  const CH = [".", "·", "⁄", "/", "/", "/"];
   let cols = 0, rows = 0, cw = 0, chh = 0, r = 1, mark = null;
   let px = -9, py = -9, pAmt = 0;
   const build = () => {
@@ -37,9 +37,9 @@ export function matterField(c, { cell = 9 } = {}) {
     // The mark, centred in the upper right of the field.
     const off = document.createElement("canvas"); off.width = cols; off.height = rows;
     const oc = off.getContext("2d", { willReadFrequently: true });
-    const size = Math.min(cols * 0.62, rows * 0.62 * (chh / cw)) ;
+    const size = Math.min(cols * 0.5, rows * 0.5 * (chh / cw));
     const sx = size / 851, sy = (size * (cw / chh)) / 847;
-    oc.translate(cols * 0.58 - (851 * sx) / 2, rows * 0.4 - (847 * sy) / 2);
+    oc.translate(cols * 0.6 - (851 * sx) / 2, rows * 0.38 - (847 * sy) / 2);
     oc.scale(sx, sy);
     oc.fill(new Path2D(MARK_D), "evenodd"); oc.fill(new Path2D(MARK_D2));
     const id = oc.getImageData(0, 0, cols, rows).data;
@@ -66,12 +66,12 @@ export function matterField(c, { cell = 9 } = {}) {
         // Terrain: two octaves drifting slowly, weighted toward the top-right corner.
         const n = noise(nx * 2.2 + t * 0.05, ny * 2.6 - t * 0.04) * 0.65 + noise(nx * 5.5 - t * 0.08, ny * 6 + t * 0.06) * 0.35;
         const corner = 1 - Math.hypot(1 - nx, ny * 0.9) * 0.95;
-        let h = n * 0.55 + corner * 0.75 - 0.18;
+        let h = n * 0.7 + corner * 0.95 - 0.46;
         // Pointer ripple.
         if (pAmt > 0.01) { const d = Math.hypot((x - px) / cols, (y - py) / rows * 0.6); h += Math.sin(d * 40 - t * 4) * Math.exp(-d * 9) * 0.25 * pAmt; }
         // The mark, brighter inside the form.
         const m = mark[y * cols + x];
-        if (m > 0.2) h = Math.max(h, 0.55 + 0.35 * m + Math.sin(t * 0.8 + nx * 4) * 0.05);
+        if (m > 0.2) h = Math.max(h, 0.72 + 0.27 * m + Math.sin(t * 0.8 + nx * 4) * 0.04);
         if (h <= 0.02) {
           // Sparse dust outside the form.
           if (((x * 73856093) ^ (y * 19349663)) % 97 === 0) lists[0].push(".", x * cw, y * chh);
@@ -83,7 +83,7 @@ export function matterField(c, { cell = 9 } = {}) {
       }
     }
     for (let b = 0; b < buckets; b++) {
-      ctx.globalAlpha = 0.12 + (b / (buckets - 1)) * 0.78;
+      ctx.globalAlpha = 0.16 + Math.pow(b / (buckets - 1), 1.4) * 0.84;
       const L = lists[b];
       for (let i = 0; i < L.length; i += 3) ctx.fillText(L[i], L[i + 1], L[i + 2]);
     }
