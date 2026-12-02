@@ -26,12 +26,12 @@ export const site = {
 // The hero types these out one at a time after "AI transformation for".
 // The first one is what renders without JavaScript. Keep the mix even: enterprises and founder-led.
 export const heroPhrases = [
-  "enterprises and founder-led companies.",
-  "large enterprises.",
+  "enterprises.",
   "founder-led companies.",
-  "promoter-led groups.",
+  "promoter-led companies.",
   "family businesses.",
   "operations teams.",
+  "the Nifty 500.",
   "India Inc.",
 ];
 
