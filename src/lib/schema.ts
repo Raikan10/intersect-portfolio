@@ -20,7 +20,7 @@ export function orgGraph() {
       name: site.name,
       url: abs("/"),
       logo: { "@type": "ImageObject", url: abs("/apple-touch-icon.png"), width: 180, height: 180 },
-      image: abs("/og-image.jpg"),
+      image: abs("/og-intersect.jpg"),
       description: site.description,
       slogan: site.tagline,
       email: site.email,
@@ -126,7 +126,7 @@ export function caseStudy(opts: { title: string; summary: string; path: string; 
     author: { "@id": ids.person },
     publisher: { "@id": ids.org },
     isPartOf: { "@id": ids.website },
-    image: abs("/og-image.jpg"),
+    image: abs("/og-intersect.jpg"),
   };
 }
 
@@ -148,7 +148,7 @@ export function blogPosting(entry: CollectionEntry<"insights">) {
     author: { "@id": ids.person },
     publisher: { "@id": ids.org },
     isPartOf: { "@id": ids.website },
-    image: abs("/og-image.jpg"),
+    image: abs("/og-intersect.jpg"),
     inLanguage: "en",
   };
 }

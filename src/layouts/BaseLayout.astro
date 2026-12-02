@@ -38,7 +38,7 @@ const {
 
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | AI transformation firm`;
 const canonical = new URL(Astro.url.pathname, site.url).href;
-const ogImage = new URL("/og-image.jpg", site.url).href;
+const ogImage = new URL("/og-intersect.jpg", site.url).href;
 const jsonLd = toJsonLd([...orgGraph(), ...schema]);
 const isHome = pageKind === "home";
 const here = Astro.url.pathname;
