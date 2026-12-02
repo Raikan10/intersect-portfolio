@@ -12,7 +12,7 @@ published: 2026-10-22
 services: ["ai-readiness-assessment", "ai-reporting", "ai-advisory"]
 principles: ["messy-processes", "adoption"]
 status: "In progress"
-order: 7
+order: 8
 metrics:
   - value: "7"
     label: "disconnected systems mapped"

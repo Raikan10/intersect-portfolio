@@ -301,3 +301,7 @@ a { color: inherit; }
 .method--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 1000px) { .method--4 { grid-template-columns: minmax(0, 1fr); } }
 .step > p:only-of-type { color: var(--ink); font-size: 17px; }
+
+a.proof__item { text-decoration: none; color: inherit; transition: background-color 0.32s var(--ix-ease); }
+a.proof__item:hover { background: rgba(255, 255, 255, 0.04); }
+a.proof__item:hover span { color: #fff; }

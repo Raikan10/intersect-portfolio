@@ -12,7 +12,7 @@ published: 2026-10-22
 services: ["ai-reporting", "ai-advisory"]
 principles: ["adoption", "removes-steps"]
 status: "Live, in daily use"
-order: 8
+order: 9
 metrics:
   - value: "155"
     label: "pages, all cross-linked"

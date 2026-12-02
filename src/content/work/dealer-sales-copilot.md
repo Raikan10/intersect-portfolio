@@ -12,7 +12,7 @@ published: 2026-10-22
 services: ["ai-readiness-assessment", "ai-automation"]
 principles: ["messy-processes", "standard-vs-exceptions", "when-not-to-build"]
 status: "Pilot scoped"
-order: 4
+order: 5
 metrics:
   - value: "510"
     label: "messages analysed over 110 days"

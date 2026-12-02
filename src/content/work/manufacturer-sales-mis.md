@@ -12,7 +12,7 @@ published: 2026-10-22
 services: ["ai-reporting", "ai-automation"]
 principles: ["removes-steps", "fixed-scope"]
 status: "Live, expanding"
-order: 2
+order: 4
 metrics:
   - value: "6 days"
     label: "first meeting to working demo"

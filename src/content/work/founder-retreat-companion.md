@@ -12,7 +12,7 @@ published: 2026-12-02
 services: ["ai-automation"]
 principles: ["fixed-scope", "removes-steps"]
 status: "Shipped, used live"
-order: 5
+order: 6
 metrics:
   - value: "~7 weeks"
     label: "from scope to App Store approval"

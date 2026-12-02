@@ -12,7 +12,7 @@ published: 2026-12-02
 services: ["ai-readiness-assessment", "ai-automation"]
 principles: ["messy-processes", "when-not-to-build"]
 status: "In progress"
-order: 6
+order: 7
 metrics:
   - value: "0"
     label: "devices in consultation rooms at the start"
