@@ -7,17 +7,17 @@ function: "Operations"
 industry: distribution
 challenge: "An operator checked about 200 handsets a day, one serial at a time, on a public web page with a captcha."
 approach: "A human-in-the-loop runner: the tool handles the queue, parsing, retries and records. The operator only solves the captcha."
-result: "Expected time for 200 devices drops from about five hours to about thirty minutes, without risking the brand relationship."
+result: "200 devices a day now take about thirty minutes instead of five hours, more than 1,100 operator hours a year, without risking the brand relationship."
 published: 2026-10-22
 services: ["ai-automation"]
 principles: ["standard-vs-exceptions", "when-not-to-build", "removes-steps"]
-status: "Built, in shakedown"
+status: "Live, running daily"
 order: 1
 metrics:
   - value: "~5 hrs"
     label: "operator time per day before"
   - value: "~30 min"
-    label: "expected for the same 200 devices"
+    label: "for the same 200 devices, running daily"
   - value: "0"
     label: "third-party dependencies"
 tags: ["automation", "human in the loop", "operations", "browser automation"]

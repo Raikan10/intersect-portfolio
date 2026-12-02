@@ -7,19 +7,19 @@ industry: healthcare
 summary: "Patients message dental practices on WhatsApp at all hours. We built a receptionist that answers, books and reschedules inside the practice's own booking system, and earns its way from watching to suggesting to replying on its own."
 challenge: "Patient enquiries arrive on WhatsApp in the evening and at weekends, when reception is closed. Missed messages are missed patients."
 approach: "A WhatsApp receptionist connected to the practice management system, rolled out in three modes: watch only, suggest replies for a person to approve, then reply on its own."
-result: "Live at a practice since August 2026. Reviewing about 44 real conversations with the reception team showed one main failure, wrong fees, which a rulebook of evaluations now checks before every change."
+result: "Live at a practice since August 2026 and £12,000 (about ₹13 lakh) in additional bookings so far. Reviewing about 44 real conversations with the reception team showed one main failure, wrong fees, which a rulebook of evaluations now checks before every change."
 published: 2026-12-02
 services: ["ai-automation"]
 principles: ["standard-vs-exceptions", "adoption"]
 status: "Live"
 order: 3
 metrics:
+  - value: "£12,000"
+    label: "additional bookings (about ₹13 lakh)"
   - value: "3 modes"
     label: "watch, suggest, then reply"
   - value: "~44"
     label: "live conversations reviewed with reception"
-  - value: "Aug 2026"
-    label: "live at a practice since"
 tags: ["customer response", "WhatsApp", "healthcare", "human in the loop", "evaluations"]
 ---
 
@@ -45,4 +45,4 @@ We sat with the head of reception and went through about 44 live conversations l
 
 ## Status
 
-Live and handled day to day by our team. The numbers above describe what was reviewed, not bookings won.
+Live and handled day to day by our team. The practice has taken £12,000 (about ₹13 lakh) in additional bookings through it so far.
