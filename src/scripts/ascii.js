@@ -58,7 +58,7 @@ export function asciiMark(c, { cell = 11, rotate = false, speed = 0.35 } = {}) {
         if (m < 0.05) continue;
         const d = Math.hypot(x - cols / 2, (y - rows / 2) * 1.6) / cols;
         const w = 0.5 + 0.5 * Math.sin(d * 18 - t * 3);
-        ctx.globalAlpha = (0.35 + 0.65 * w) * shade;
+        ctx.globalAlpha = (0.55 + 0.45 * w) * shade;
         const v = Math.min(0.999, m * (0.35 + 0.65 * w) * (0.6 + 0.4 * shade));
         ctx.fillText(RAMP[Math.floor(v * RAMP.length)], x * cw, y * chh);
       }
