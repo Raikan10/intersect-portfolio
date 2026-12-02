@@ -1,0 +1,11 @@
+---
+// The cobalt glass slats. Final values from the identity work: op 1, edge 1.2, grain 0, glow 1.
+---
+<canvas class="slats" aria-hidden="true"></canvas>
+
+<script>
+  import { intersectSlats } from "../scripts/slats.js";
+  document.querySelectorAll<HTMLCanvasElement>("canvas.slats").forEach((c) => {
+    if (!c.dataset.ready) { c.dataset.ready = "1"; intersectSlats(c, { op: 1, edge: 1.2, grain: 0, glow: 1 }); }
+  });
+</script>

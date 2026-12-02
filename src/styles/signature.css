@@ -1,0 +1,11 @@
+/* Intersect signature kit: Layer 2, for client builds.
+   Add class "ix" to the app root and set --ix-c to the client's accent.
+   Needs no font and no colour of ours. */
+.ix{--ix-c:currentColor;--ix-angle:37deg;--ix-n:10px;--ix-ease:cubic-bezier(.22,.8,.16,1)}
+.ix-slash{display:inline-block;width:1px;height:.95em;background:var(--ix-c);transform:rotate(var(--ix-angle));margin:0 .55em;vertical-align:-.12em;opacity:.55}
+.ix-notch{clip-path:polygon(0 0,100% 0,100% calc(100% - var(--ix-n)*1.33),calc(100% - var(--ix-n)) 100%,0 100%)}
+.ix-node{display:inline-block;width:6px;height:6px;background:var(--ix-c);flex:none}
+.ix-hatch{background-image:repeating-linear-gradient(127deg,var(--ix-c) 0 1px,transparent 1px 5px)}
+.ix-rise{transition:transform .32s var(--ix-ease),opacity .32s var(--ix-ease)}
+.ix-colophon{display:inline-flex;align-items:center;gap:6px;font:11px/1 ui-monospace,Menlo,monospace;opacity:.55;color:inherit;text-decoration:none}
+.ix-colophon svg{width:10px;height:10px}

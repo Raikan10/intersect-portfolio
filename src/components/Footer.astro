@@ -1,0 +1,40 @@
+---
+import Mark from "./Mark.astro";
+import { site, nav } from "../data/site";
+import { getWork } from "../lib/markdown";
+const work = (await getWork()).slice(0, 4);
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="nav__brand" href="/"><Mark /><span>{site.name}</span></a>
+        <p>An AI transformation firm. We redesign how work gets done, then build the AI that runs it.</p>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Work</h4>
+        <ul>{work.map((w) => <li><a href={`/work/${w.id}/`}>{w.data.sector}<i class="ix-slash"></i>{w.data.function}</a></li>)}</ul>
+      </div>
+      <div>
+        <h4>Talk to us</h4>
+        <ul>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><a href={site.linkedin} rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="/llms.txt">For AI agents: llms.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© {year} {site.name}. buildintersect.com</span>
+      <span>India<i class="ix-slash"></i>UK<i class="ix-slash"></i>Worldwide</span>
+    </div>
+  </div>
+</footer>
