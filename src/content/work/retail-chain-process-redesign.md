@@ -3,6 +3,7 @@ title: "Fixing how work moves before buying software, for a 130-store retail cha
 client: "A multi-brand electronics retail chain, 130+ stores"
 sector: "Retail"
 summary: "Seven disconnected systems, daily manual bridging into brand portals, and a plan to scale past 150 stores. We mapped how the work actually moves before choosing any software."
+function: "Operations"
 industry: retail
 challenge: "Seven systems that did not share data, the same sales re-keyed by hand every day, and a plan to grow past 150 stores."
 approach: "A study of how work really moves, with the people who do it, a target design written before talking to vendors, and one view of the data that does not wait on new software."
@@ -11,7 +12,7 @@ published: 2026-10-22
 services: ["ai-readiness-assessment", "ai-reporting", "ai-advisory"]
 principles: ["messy-processes", "adoption"]
 status: "In progress"
-order: 3
+order: 7
 metrics:
   - value: "7"
     label: "disconnected systems mapped"

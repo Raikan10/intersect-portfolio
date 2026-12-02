@@ -1,6 +1,6 @@
-# buildIntersect
+# Intersect
 
-Source for [buildintersect.com](https://buildintersect.com): an AI consulting practice for growing businesses, led by Ajay Rajnikanth.
+Source for [buildintersect.com](https://buildintersect.com): Intersect, an AI transformation company for first-generation, family-run and promoter-led businesses, led by Ajay Rajnikanth.
 
 The previous personal portfolio lives on the `personal-website` branch.
 
@@ -14,16 +14,17 @@ The previous personal portfolio lives on the `personal-website` branch.
 - **AI crawlers are explicitly allowed** in `robots.txt`.
 - **Content is static HTML.** JavaScript only drives the design (slat shader, logo assembly, graph); every word is readable without it.
 
-## Design system (do not replace)
+## Design system
 
-The visual identity is hand-built and carried over from the original portfolio:
+The identity is Intersect's "Swiss Precision", defined in the `intersect-design` skill (github.com/buildintersect/skills). Do not reintroduce the old copper design.
 
-- `GlowShader.astro`: the glass slats hero (three.js shader)
-- `SplashScreen.astro`: the five-stage logo assembly and FLIP handoff into the navbar
-- The `STRATEGY × AI` glass lockup with the Intersect mark, the floating island navbar, `About`, `Contact`, `Sitemap`
-- Tokens in `src/styles/tokens.css`; Anton, Instrument Serif, IBM Plex Sans and Mono
+- `src/styles/intersect.css`: tokens and components (paper, ink, cobalt #2347FF; Inter Tight and Geist Mono, self-hosted via Fontsource)
+- `src/styles/signature.css`: the signature kit (slash, notch, node, hatch, ease)
+- `src/components/Slats.astro` and `src/scripts/slats.js`: the cobalt glass slats (op 1, edge 1.2, grain 0, glow 1). Home hero and closing band only.
+- `src/components/Mark.astro`: the X mark. Small (`public/nav-logo.svg`) at 48px and below, large (`public/Logo.svg`) at 96px and up. Keep both paths of each file.
+- `src/scripts/ascii.js`: the ASCII mark, used on the 404 page.
 
-Change content, not the design language.
+The hero types the audience after "AI transformation for"; the phrases live in `heroPhrases` in `src/data/site.ts`.
 
 ## Security
 
@@ -48,7 +49,7 @@ Requires Node 22.22+ (pinned to 24 in `.node-version`) and Bun 1.4.3.
 - Add a case study: create `src/content/work/<slug>.md` with the frontmatter used by the existing files (challenge, approach and result are the one-line summary). Keep client names out; state status honestly.
 - Add an insight: create `src/content/insights/<slug>.md`. Title it as the question people ask, put a two-to-four sentence direct answer in `answer`, and optionally add `faq` and `related` (case study or insight slugs). Set `draft: true` to hide it.
 - Change services, principles, FAQs or contact details: edit `src/data/site.ts` and bump `updated`.
-- Writing rules: concrete over impressive, short sentences, no hype words, no em dashes. Name outcomes, not the technology behind them. The practice is global: no copy that ties it to one city or country.
+- Writing rules: concrete over impressive, short sentences, no hype words, no em dashes. Name outcomes, not the technology behind them. India first, but no copy that ties the practice to one city.
 - Renamed a page? Add a 301 in `public/_redirects`.
 
 ## Enquiries

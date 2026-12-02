@@ -1,10 +1,9 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Sitemap from "../components/Sitemap.astro";
-import { site, services, principles, industries, process } from "../data/site";
+import { site, services, principles, industries, method, people } from "../data/site";
 import { breadcrumbs } from "../lib/schema";
 
-const description = "AI consulting services from buildIntersect: a free AI readiness assessment, fixed-price AI automation, AI reporting and a company knowledge base, and advisory for owners and investors.";
+const description = "How Intersect works: a free AI readiness assessment, fixed-price AI automation, AI reporting and a company knowledge base, and advisory for leadership teams, boards and investors.";
 const serviceNodes = services.map((s) => ({
   "@type": "Service",
   "@id": `${site.url}/services/#${s.id}`,
@@ -12,75 +11,82 @@ const serviceNodes = services.map((s) => ({
   description: `${s.short} ${s.summary} ${s.outputs.join(". ")}.`,
   provider: { "@id": `${site.url}/#organization` },
   areaServed: site.areaServed.map((name) => ({ "@type": "Place", name })),
-  serviceType: "AI consulting",
+  serviceType: "AI transformation",
 }));
 ---
-<BaseLayout title="AI Consulting Services" description={description} pageKind="content" markdown="/services.md" schema={[...serviceNodes, breadcrumbs([{ name: "Home", path: "/" }, { name: "Services", path: "/services/" }])]}>
-  <main class="library-shell">
-    <div class="ambient-grid" aria-hidden="true"></div>
-    <section class="library-hero">
-      <p class="eyebrow">Services</p>
-      <h1>AI consulting, built to be used.</h1>
-      <p class="library-intro">
-        Every engagement starts with one problem and ends with something your team runs without us. A defined output, a price agreed up front, and a payback case you can check.
-      </p>
-    </section>
-
-    <section class="library-grid library-grid-2" aria-label="Services">
-      {services.map((s) => (
-        <article class="library-card" id={s.id}>
-          <p class="card-eyebrow">{s.duration}</p>
-          <h2>{s.name}</h2>
-          <p>{s.short} {s.summary}</p>
-          <ul>{s.outputs.map((o) => <li>{o}</li>)}</ul>
-          <div class="library-meta"><span>{s.price}</span></div>
-        </article>
-      ))}
-    </section>
-
-    <section class="library-section" id="process" aria-labelledby="process-h">
-      <h2 id="process-h">How an engagement runs.</h2>
-      <ol class="library-grid library-steps">
-        {process.map((p, i) => (
-          <li class="library-card">
-            <p class="card-eyebrow">Step {i + 1}</p>
-            <h3 class="card-title">{p.name}</h3>
-            <p>{p.body}</p>
-          </li>
-        ))}
-      </ol>
-    </section>
-
-    <section class="library-section" id="industries" aria-labelledby="industries-h">
-      <h2 id="industries-h">Industries we work with.</h2>
-      <div class="library-grid library-grid-2">
-        {industries.map((i) => (
-          <article class="library-card" id={i.id}>
-            <h3 class="card-title">{i.name}</h3>
-            <p>{i.pain}</p>
-            <ul>{i.firstProjects.map((p) => <li>{p}</li>)}</ul>
-            <a class="button" href={`/insights/${i.insight}/`}>Read more</a>
-          </article>
-        ))}
+<BaseLayout title="Approach and services" description={description} markdown="/services.md" schema={[...serviceNodes, breadcrumbs([{ name: "Home", path: "/" }, { name: "Approach", path: "/services/" }])]}>
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <span class="crumbs"><a href="/">Home</a><i class="ix-slash"></i>Approach</span>
+        <h1>Fix how the work moves. Then automate it.</h1>
+        <p class="intro">Every engagement starts with one problem and ends with something your team runs without us. A defined output, a price agreed up front, and a payback case you can check.</p>
       </div>
     </section>
 
-    <section class="library-section" id="principles" aria-labelledby="principles-h">
-      <h2 id="principles-h">What stays the same in every engagement.</h2>
-      <div class="library-grid">
-        {principles.map((p) => (
-          <article class="library-card" id={p.id}>
-            <h3 class="card-title">{p.title}</h3>
-            <p>{p.body}</p>
-          </article>
-        ))}
+    <section class="section" id="method">
+      <div class="wrap">
+        <div class="sec-head"><span class="label">The method</span><div><h2>Five steps, in this order.</h2></div></div>
+        <ol class="method">{method.map((m, i) => <li class="step"><span class="label">0{i + 1}</span><h3>{m.name}</h3><p>{m.body}</p></li>)}</ol>
       </div>
     </section>
 
-    <div class="entry-next">
-      <a class="button button-primary" href="/contact/">Book a free AI readiness assessment</a>
-      <a class="button" href="/work/">See the case studies</a>
-    </div>
+    <section class="section" id="services">
+      <div class="wrap">
+        <div class="sec-head"><span class="label">What you can buy</span><div><h2>Four ways to work with us.</h2><p>Most clients start with the free assessment. Nobody has to buy the next step.</p></div></div>
+        <div class="list">
+          {services.map((s) => (
+            <article class="list__item" id={s.id}>
+              <span class="label label--blue">{s.duration}</span>
+              <div>
+                <h2>{s.name}</h2>
+                <p>{s.short} {s.summary}</p>
+                <ul>{s.outputs.map((o) => <li>{o}</li>)}</ul>
+              </div>
+              <div class="meta"><span class="tag">{s.price}</span></div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--mist" id="industries">
+      <div class="wrap">
+        <div class="sec-head"><span class="label">Industries</span><div><h2>Where we have done this before.</h2></div></div>
+        <div class="grid2">
+          {industries.map((i) => (
+            <article class="card" id={i.id}>
+              <h3>{i.name}</h3>
+              <p>{i.pain}</p>
+              <ul>{i.firstProjects.map((p) => <li>{p}</li>)}</ul>
+              <a class="link" href={`/insights/${i.insight}/`}>Read more →</a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="principles">
+      <div class="wrap">
+        <div class="sec-head"><span class="label">Principles</span><div><h2>What stays the same in every engagement.</h2></div></div>
+        <div class="list">
+          {principles.map((p, i) => (
+            <article class="list__item" id={p.id}>
+              <span class="label label--blue">0{i + 1}</span>
+              <div><h3>{p.title}</h3><p>{p.body}</p></div>
+              <span></span>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="close on-dark">
+      <div class="wrap">
+        <h2>Start with one problem.</h2>
+        <p>{people.map((p) => p.name).join(", ").replace(/, ([^,]*)$/, " and $1")}: if that is you, we should talk.</p>
+        <div class="actions"><a class="btn btn--white ix-notch" href="/contact/">Book a diagnostic</a><a class="btn btn--ghost" href="/work/">See the work</a></div>
+      </div>
+    </section>
   </main>
-  <Sitemap />
 </BaseLayout>

@@ -3,6 +3,7 @@ title: "A company knowledge base that AI agents keep current"
 client: "Our own operations, across five businesses"
 sector: "Internal"
 summary: "A plain-text knowledge base of people, companies, projects and decisions, kept current by AI agents from meetings, journals and email. It is how one person runs operations across several businesses, and the pattern we now build for clients."
+function: "Knowledge"
 industry: owners-investors
 challenge: "One person running operations across five businesses. Commitments made in one meeting were lost by the next."
 approach: "A plain-text knowledge base of people, companies, projects and decisions, updated daily by AI agents from meetings, journals and email."
@@ -11,7 +12,7 @@ published: 2026-10-22
 services: ["ai-reporting", "ai-advisory"]
 principles: ["adoption", "removes-steps"]
 status: "Live, in daily use"
-order: 5
+order: 8
 metrics:
   - value: "155"
     label: "pages, all cross-linked"

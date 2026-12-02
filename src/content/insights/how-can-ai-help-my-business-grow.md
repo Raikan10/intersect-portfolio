@@ -1,6 +1,6 @@
 ---
 title: "How can AI help my business grow?"
-description: "A practical answer for owner-run and mid-size businesses: where AI actually creates growth, where it does not, and how to pick the first place to start."
+description: "A practical answer for founder-run and family businesses: where AI actually creates growth, where it does not, and how to pick the first place to start."
 answer: "AI helps a business grow mainly by giving people their hours back and by getting owners the right numbers sooner. The biggest wins are usually unglamorous: faster replies to routine customer queries, collections chased on time, no re-typing between systems, and reports that arrive before the decision. Growth comes from what the team does with the time it gets back."
 category: "Strategy"
 published: 2026-10-23
@@ -19,7 +19,7 @@ That is not because AI is overhyped. It is because the tool was added on top of 
 
 ## Where growth actually comes from
 
-In an owner-run business, growth is usually limited by a few people's time. The owner is pulled into everything. The two best salespeople spend half the day answering the same questions. Accounts spends the first week of every month compiling reports.
+In a founder-run business, growth is usually limited by a few people's time. The owner is pulled into everything. The two best salespeople spend half the day answering the same questions. Accounts spends the first week of every month compiling reports.
 
 AI is useful when it takes standard, repeated work off those people:
 

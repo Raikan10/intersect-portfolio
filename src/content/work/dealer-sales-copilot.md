@@ -3,6 +3,7 @@ title: "Faster answers for 850 dealers, without replacing the salespeople"
 client: "An IT hardware distributor with around 850 dealers"
 sector: "Distribution"
 summary: "We read every message in two dealer groups to find out whether a bot was worth building. The answer was a salesperson copilot, and the real prerequisite was a clean price list."
+function: "Sales"
 industry: distribution
 challenge: "Around 850 dealers ask for prices and stock in group chats. Should the distributor put a bot in front of them?"
 approach: "We classified 510 messages over 110 days to see what dealers actually ask and where replies slip."
@@ -11,7 +12,7 @@ published: 2026-10-22
 services: ["ai-readiness-assessment", "ai-automation"]
 principles: ["messy-processes", "standard-vs-exceptions", "when-not-to-build"]
 status: "Pilot scoped"
-order: 1
+order: 4
 metrics:
   - value: "510"
     label: "messages analysed over 110 days"

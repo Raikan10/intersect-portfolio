@@ -1,6 +1,6 @@
 ---
 title: "How do I improve productivity in my business with AI?"
-description: "Productivity in an owner-run business is mostly about removing steps, not adding tools. A short guide to finding the steps worth removing and what to do with them."
+description: "Productivity in a founder-run business is mostly about removing steps, not adding tools. A short guide to finding the steps worth removing and what to do with them."
 answer: "Improve productivity by removing steps, not by adding tools. List the tasks your team repeats every week, find the ones that are the same every time, and automate those while routing the exceptions to a person. Measure the result in hours returned and errors avoided. A chatbot added on top of a broken process usually adds a step instead of removing one."
 category: "Productivity"
 published: 2026-10-23

@@ -1,8 +1,7 @@
 ---
 import { render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import Sitemap from "../../components/Sitemap.astro";
-import { services, principles } from "../../data/site";
+import { services, principles, industries } from "../../data/site";
 import { breadcrumbs, caseStudy } from "../../lib/schema";
 import { getWork, getInsights } from "../../lib/markdown";
 
@@ -18,9 +17,8 @@ const { entry, next } = Astro.props;
 const d = entry.data;
 const path = `/work/${entry.id}/`;
 const { Content } = await render(entry);
-
-// Insights that point at this case study.
 const insights = (await getInsights()).filter((i) => i.data.related.includes(entry.id));
+const industryName = industries.find((i) => i.id === d.industry)?.name ?? d.sector;
 
 const connected = [
   ...d.services.map((id) => services.find((s) => s.id === id)).filter((s) => s !== undefined).map((s) => ({ name: s.name, type: "Service", href: `/services/#${s.id}` })),
@@ -28,51 +26,45 @@ const connected = [
   ...d.principles.map((id) => principles.find((p) => p.id === id)).filter((p) => p !== undefined).map((p) => ({ name: p.title, type: "Principle", href: `/services/#${p.id}` })),
 ];
 ---
-<BaseLayout title={d.title} description={d.summary} pageKind="content" markdown={`/work/${entry.id}.md`} ogType="article" schema={[
+<BaseLayout title={d.title} description={d.summary} markdown={`/work/${entry.id}.md`} ogType="article" schema={[
   caseStudy({ title: d.title, summary: d.summary, path, tags: d.tags, published: d.published }),
   breadcrumbs([{ name: "Home", path: "/" }, { name: "Case studies", path: "/work/" }, { name: d.title, path }]),
 ]}>
-  <main class="entry-shell">
-    <div class="ambient-grid" aria-hidden="true"></div>
-    <article class="entry-layout">
-      <header class="entry-header">
-        <p class="eyebrow">{d.sector} · {d.status}</p>
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <span class="crumbs"><a href="/work/">Work</a><i class="ix-slash"></i>{industryName}<i class="ix-slash"></i>{d.function}</span>
         <h1>{d.title}</h1>
-        <p class="entry-summary">{d.client}</p>
-        <div class="entry-metrics">
-          {d.metrics.map((m) => (
-            <div><strong>{m.value}</strong><span>{m.label}</span></div>
-          ))}
+        <p class="intro">{d.summary}</p>
+        <div class="tags ixnote"><span class="tag">{d.client}</span><span class="tag tag--plain">{d.status}</span></div>
+        <div class="metrics">
+          {d.metrics.map((m) => <div><b>{m.value}</b><span>{m.label}</span></div>)}
         </div>
-      </header>
-
-      <div class="entry-body prose">
-        <dl class="at-a-glance">
-          <div><dt>Challenge</dt><dd>{d.challenge}</dd></div>
-          <div><dt>Approach</dt><dd>{d.approach}</dd></div>
-          <div><dt>Result</dt><dd>{d.result}</dd></div>
-        </dl>
-        <Content />
       </div>
-
-      <aside class="entry-relations">
-        <p class="card-eyebrow">Connected nodes</p>
-        {connected.map((c) => (
-          <a class="relation-card" href={c.href}>
-            <strong>{c.name}</strong>
-            <span>{c.type}</span>
-          </a>
-        ))}
-        <a class="relation-card" href={`/work/${next.id}/`}>
-          <strong>{next.data.title}</strong>
-          <span>Next case study</span>
-        </a>
-      </aside>
-    </article>
-    <div class="entry-next">
-      <a class="button button-primary" href="/contact/">Talk to us about a similar problem</a>
-      <a class="button" href="/work/">All case studies</a>
+    </section>
+    <div class="wrap">
+      <div class="article">
+        <div>
+          <dl class="glance">
+            <div><dt>Challenge</dt><dd>{d.challenge}</dd></div>
+            <div><dt>Approach</dt><dd>{d.approach}</dd></div>
+            <div><dt>Result</dt><dd>{d.result}</dd></div>
+          </dl>
+          <div class="prose"><Content /></div>
+        </div>
+        <aside aria-label="Related">
+          <span class="label">Connected</span>
+          {connected.map((c) => <a class="rel" href={c.href}><strong>{c.name}</strong><span>{c.type}</span></a>)}
+          <a class="rel" href={`/work/${next.id}/`}><strong>{next.data.title}</strong><span>Next case study</span></a>
+        </aside>
+      </div>
     </div>
+    <section class="close on-dark">
+      <div class="wrap">
+        <h2>Have a similar problem?</h2>
+        <p>Tell us the task that costs your team the most hours. The first diagnostic has no fee.</p>
+        <div class="actions"><a class="btn btn--white ix-notch" href="/contact/">Book a diagnostic</a><a class="btn btn--ghost" href="/work/">All case studies</a></div>
+      </div>
+    </section>
   </main>
-  <Sitemap />
 </BaseLayout>

@@ -10,7 +10,9 @@ const work = defineCollection({
     title: z.string(),
     client: z.string(),
     sector: z.string(),
-    industry: z.enum(["distribution", "retail", "manufacturing", "owners-investors"]),
+    industry: z.enum(["distribution", "retail", "manufacturing", "healthcare", "owners-investors"]),
+    // Which business function the work sits in, for the intersection grid.
+    function: z.enum(["Sales", "Operations", "Finance", "Customer", "Knowledge"]),
     summary: z.string(),
     challenge: z.string(),
     approach: z.string(),

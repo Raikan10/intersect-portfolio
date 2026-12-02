@@ -1,6 +1,6 @@
 ---
 title: "Is my business ready for AI? A 10-question check"
-description: "Ten plain questions to check whether your business is ready to get value from AI, and what to fix first if it is not. Written for owner-run and mid-size businesses."
+description: "Ten plain questions to check whether your business is ready to get value from AI, and what to fix first if it is not. Written for founder-run and family businesses."
 answer: "Your business is ready for AI if some work is repeated the same way every week, the data for it exists somewhere (even in spreadsheets or chat threads), and one person owns the outcome. You do not need clean data, new software or an AI team to start. If nobody owns the process, or the numbers do not reconcile, fix that first."
 category: "Strategy"
 published: 2026-10-23

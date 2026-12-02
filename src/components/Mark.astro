@@ -1,0 +1,17 @@
+---
+// The Intersect mark. "small" is nav-logo.svg (heavier outline, for 48px and
+// below); "large" is Logo.svg (finer outline, for 96px and up). Both paths of
+// each file are kept, because the outline path carries the weight.
+import smallSvg from "../../public/nav-logo.svg?raw";
+import largeSvg from "../../public/Logo.svg?raw";
+
+interface Props { size?: "small" | "large"; class?: string; label?: string }
+const { size = "small", class: cls, label } = Astro.props;
+const src = size === "large" ? largeSvg : smallSvg;
+const paths = [...src.matchAll(/<path[^>]*? d="([^"]+)"/g)].map((m) => m[1]);
+const viewBox = src.match(/viewBox="([^"]+)"/)?.[1] ?? "0 0 851 847";
+---
+<svg class={cls} viewBox={viewBox} xmlns="http://www.w3.org/2000/svg" role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : "true"}>
+  <path fill="currentColor" fill-rule="evenodd" d={paths[0]} />
+  <path fill="currentColor" d={paths[1]} />
+</svg>

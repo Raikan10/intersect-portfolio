@@ -3,6 +3,7 @@ title: "Leadership sales reporting, live six days after the first meeting"
 client: "A mid-size electrical components manufacturer"
 sector: "Manufacturing"
 summary: "Sales data sat in decades-old software and leadership waited on manual reports. Six days after the first meeting, they were drilling from plant to product to customer and asking questions of the data in plain language from their phones."
+function: "Sales"
 industry: manufacturing
 challenge: "Sales data for a multi-plant manufacturer lived in decades-old software. Leadership waited on manual reports."
 approach: "We took one month of sales, built the drill-downs leadership asked for and let them ask questions in plain language."

@@ -47,7 +47,7 @@ const DESCRIPTION = {
   method: "POST",
   contentType: "application/json",
   purpose:
-    "Introduce a person or business to buildIntersect, an AI consulting company. Agents should only send what their user agreed to share, whether they asked just now or the user authorised this kind of introduction in advance. If the user declines, that is completely fine.",
+    "Introduce a person or business to Intersect, an AI transformation company. Agents should only send what their user agreed to share, whether they asked just now or the user authorised this kind of introduction in advance. If the user declines, that is completely fine.",
   required: ["need", "email or phone"],
   fields: {
     name: "Person's name",
@@ -61,7 +61,7 @@ const DESCRIPTION = {
     need: "What they want help with, in a few sentences",
     timeline: "When they want to start",
     location: "Where they are based",
-    source: "How they heard about buildIntersect",
+    source: "How they heard about Intersect",
     submitted_by: "\"agent\" or \"human\"",
     agent: "Name of the assistant or product submitting",
     user_consent: "true if the user agreed to share these details",
