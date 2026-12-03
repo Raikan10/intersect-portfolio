@@ -2,32 +2,34 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Slats from "../components/Slats.astro";
 import MatterField from "../components/MatterField.astro";
-import { site, proof, heroPhrases, people, symptoms, method, industries, functions, faqs, founder } from "../data/site";
-import { faqGraph } from "../lib/schema";
+import { site, proof, heroPhrases, thesis, pillars, featured as featuredIds, process, gate, beforeAfter, qualifier, alternatives, industries, industryPages, functions, faqs, founder } from "../data/site";
+import { faqPage } from "../lib/schema";
 import { getWork, getInsights } from "../lib/markdown";
 
 const work = await getWork();
-const featured = work.slice(0, 6);
+const featured = featuredIds.map((id) => work.find((w) => w.id === id)).filter((w) => w !== undefined);
 const insights = (await getInsights()).slice(0, 3);
+const askPrompt = `Read ${site.url}/llms.txt and tell me what Intersect does, who it works with, what results it has shown, and whether it would suit my company.`;
 
 // Intersection grid: one row per industry, one column per function.
 const rows = industries.map((ind) => ({
   ...ind,
+  page: industryPages.some((p) => p.id === ind.id) ? `/industries/${ind.id}/` : undefined,
   cells: functions.map((fn) => ({ fn, entry: work.find((w) => w.data.industry === ind.id && w.data.function === fn) })),
 }));
 ---
 
-<BaseLayout pageKind="home" markdown="/index.md" schema={[faqGraph()]}>
+<BaseLayout pageKind="home" markdown="/index.md" schema={[faqPage(`${site.url}/#faq`, faqs.slice(0, 6))]}>
   <main>
     <section class="hero on-dark" aria-labelledby="hero-h">
       <Slats />
       <div class="hero__body wrap">
         <h1 id="hero-h">
           <span><span class="glass">AI transformation</span> for</span>
-          <span class="sr-only">enterprises, founder-led and promoter-led companies, family businesses and operations teams.</span>
+          <span class="sr-only">enterprises, founder-led and promoter-led companies, family businesses and operations teams in India.</span>
           <span class="typed-line" aria-hidden="true"><span id="typed" data-phrases={JSON.stringify(heroPhrases)}>{heroPhrases[0]}</span><span class="caret"></span></span>
         </h1>
-        <p class="hero__sub">We redesign how work gets done, then build the AI that runs it, on the systems you already have.</p>
+        <p class="hero__sub">Engineers who sit with your teams, fix how the work moves, and ship AI on the systems you already run. Every result measured in rupees.</p>
         <div class="actions">
           <a class="btn btn--blue ix-notch" href="/contact/">Book a diagnostic</a>
           <a class="btn btn--ghost" href="/work/">See the work</a>
@@ -39,27 +41,30 @@ const rows = industries.map((ind) => ({
       </div>
     </section>
 
-    <section class="section" id="who" aria-labelledby="who-h">
+    <section class="section thesis" id="why" aria-labelledby="why-h">
+      <div class="wrap">
+        <span class="label">What we believe</span>
+        <h2 id="why-h" class="thesis__line">{thesis.line}</h2>
+        <p class="thesis__against">{thesis.against} <a class="link" href="/thesis/">Read our thesis →</a></p>
+        <ol class="pillars">
+          {pillars.map((p, i) => (
+            <li><span class="label label--blue">0{i + 1}</span><h3>{p.name}</h3><p>{p.body}</p></li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="before-after" aria-labelledby="ba-h">
       <div class="wrap">
         <div class="sec-head">
-          <span class="label">Who we work with</span>
-          <div>
-            <h2 id="who-h">From large enterprises to founder-led companies.</h2>
-            <p>The problem looks the same at every size. AI added on top of the way work moved before changes very little. The value comes from redesigning the work first, and from staying until people use what was built.</p>
-          </div>
+          <span class="label">Before and after</span>
+          <div><h2 id="ba-h">The same work, before the system and after it.</h2><p>Each row is a real engagement. Follow the arrow to see how it was measured.</p></div>
         </div>
-        <div class="people">
-          {people.map((p) => (
-            <article class="person" id={p.id}>
-              <h3><i class="ix-node"></i>{p.name}</h3>
-              <p class="line">{p.line}</p>
-              <p>{p.body}</p>
-            </article>
+        <div class="ba" role="table" aria-label="Before and after">
+          <div class="ba__row ba__head" role="row"><span role="columnheader">Today</span><span role="columnheader">With Intersect</span></div>
+          {beforeAfter.map((r) => (
+            <a class="ba__row" role="row" href={`/work/${r.work}/`}><span role="cell">{r.before}</span><span role="cell">{r.after}</span></a>
           ))}
-        </div>
-        <div class="symptoms">
-          <span class="label">What we usually find</span>
-          <ul>{symptoms.map((s) => <li>{s}</li>)}</ul>
         </div>
       </div>
     </section>
@@ -67,19 +72,23 @@ const rows = industries.map((ind) => ({
     <section class="section section--mist" id="work" aria-labelledby="work-h">
       <div class="wrap">
         <div class="sec-head">
-          <span class="label">Work</span>
+          <span class="label">Selected work</span>
           <div>
-            <h2 id="work-h">What changed, stated plainly.</h2>
-            <p>Client names are withheld. Where work is still in progress, the page says so, and the numbers describe scope until outcomes are measured.</p>
+            <h2 id="work-h">Results, with the working shown.</h2>
+            <p>Client names are withheld. Every number links to a case study that says how it was measured, and work still in progress is marked as such.</p>
           </div>
         </div>
-        <div class="cases">
+        <div class="screens">
           {featured.map((e) => (
-            <a class="case" href={`/work/${e.id}/`}>
-              <div class="tags"><span class="tag">{e.data.sector}</span><span class="tag tag--plain">{e.data.status}</span></div>
-              <h3>{e.data.title}</h3>
-              <p class="summary">{e.data.challenge}</p>
-              {e.data.metrics[0] && <div class="case__metric"><b>{e.data.metrics[0].value}</b><span>{e.data.metrics[0].label}</span></div>}
+            <a class="screen" href={`/work/${e.id}/`}>
+              <div class="screen__bar"><i></i><i></i><i></i><span>{e.data.sector} / {e.data.function}</span><em>{e.data.status}</em></div>
+              <div class="screen__body">
+                {e.data.metrics[0] && <div class="screen__hero"><b>{e.data.metrics[0].value}</b><span>{e.data.metrics[0].label}</span></div>}
+                <dl class="screen__rows">
+                  {e.data.metrics.slice(1).map((m) => <div><dt>{m.label}</dt><dd>{m.value}</dd></div>)}
+                </dl>
+              </div>
+              <div class="screen__foot"><h3>{e.data.title}</h3><span class="link">Read the case study →</span></div>
             </a>
           ))}
         </div>
@@ -92,15 +101,34 @@ const rows = industries.map((ind) => ({
         <div class="sec-head">
           <span class="label">How we work</span>
           <div>
-            <h2 id="method-h">Fix how the work moves. Then automate it.</h2>
-            <p>AI on top of a broken process just adds a step. So we start in the room with the people doing the work, and we build only what we can prove.</p>
+            <h2 id="method-h">Diagnose. Build. Adopt.</h2>
+            <p>We start in the room with the people doing the work, build only what we can prove, and stay until it is used. From large enterprises to founder-led companies, the method is the same.</p>
           </div>
         </div>
-        <ol class="method">
-          {method.map((m, i) => (
-            <li class="step"><span class="label">0{i + 1}</span><h3>{m.name}</h3><p>{m.body}</p></li>
+        <ol class="stages">
+          {process.map((p, i) => (
+            <li class="stage"><span class="label label--blue">0{i + 1}</span><h3>{p.name}</h3><span class="stage__time">{p.duration}</span><p>{p.body}</p></li>
           ))}
         </ol>
+        <p class="gate"><span class="label label--blue">Go / no-go</span>{gate}</p>
+        <div class="more"><a class="link" href="/approach/">The full approach →</a></div>
+      </div>
+    </section>
+
+    <section class="section section--mist" id="fit" aria-labelledby="fit-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="label">Is this you?</span>
+          <div><h2 id="fit-h">If two of these sound familiar, we should talk.</h2></div>
+        </div>
+        <ul class="findings">{qualifier.map((q) => <li>{q}</li>)}</ul>
+        <h3 class="alts__h">The real alternatives, and what each one costs you.</h3>
+        <div class="alts" role="table" aria-label="Alternatives">
+          <div class="alts__row alts__head" role="row"><span role="columnheader">Option</span><span role="columnheader">What you get</span><span role="columnheader">What it costs you</span></div>
+          {alternatives.map((a, i) => (
+            <div class:list={["alts__row", i === alternatives.length - 1 && "alts__row--us"]} role="row"><strong role="cell">{a.name}</strong><span role="cell">{a.gives}</span><span role="cell">{a.misses}</span></div>
+          ))}
+        </div>
       </div>
     </section>
 
@@ -110,7 +138,7 @@ const rows = industries.map((ind) => ({
           <span class="label">The intersection</span>
           <div>
             <h2 id="ix-h">Where an industry meets a function, there is usually one process worth fixing first.</h2>
-            <p>Each square is a piece of work we have done. Point at the grid to read it; the empty ones are where your business might come in.</p>
+            <p>Each square is a piece of work we have done. Point at the grid to read it; the empty ones are where your business might come in. Each industry has its own page.</p>
           </div>
         </div>
         <div class="ixgrid-wrap">
@@ -119,7 +147,7 @@ const rows = industries.map((ind) => ({
             {functions.map((f) => <span class="colh">{f}</span>)}
             {rows.map((r) => (
               <>
-                <span class="rowh">{r.name}</span>
+                {r.page ? <a class="rowh" href={r.page}>{r.name}</a> : <span class="rowh">{r.name}</span>}
                 {r.cells.map((c) =>
                   c.entry ? (
                     <a class="cell" href={`/work/${c.entry.id}/`} data-x={`${r.name} × ${c.fn}`} data-t={c.entry.data.title}><span class="sr-only">{r.name} and {c.fn}: {c.entry.data.title}</span></a>
@@ -160,6 +188,27 @@ const rows = industries.map((ind) => ({
       </div>
     </section>
 
+    <section class="section calc-sec" id="calculator" aria-labelledby="calc-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="label">What it costs today</span>
+          <div><h2 id="calc-h">Work out what one manual task costs you a year.</h2><p>Pick the task that eats the most hours. The estimate assumes the standard part of the work can be automated and people keep the exceptions.</p></div>
+        </div>
+        <form class="calc" id="calc" aria-describedby="calc-note">
+          <label><span class="label">People doing it</span><input type="number" name="people" min="1" max="500" value="4" inputmode="numeric" /></label>
+          <label><span class="label">Hours a day, each</span><input type="number" name="hours" min="0.5" max="12" step="0.5" value="3" inputmode="decimal" /></label>
+          <label><span class="label">Monthly cost per person (₹)</span><input type="number" name="cost" min="5000" max="1000000" step="1000" value="35000" inputmode="numeric" /></label>
+          <label><span class="label">Share that is standard (%)</span><input type="number" name="share" min="0" max="100" step="5" value="70" inputmode="numeric" /></label>
+          <output class="calc__out" name="out" for="people hours cost share">
+            <div><b id="calc-hours">—</b><span>hours a year that could come back</span></div>
+            <div><b id="calc-rupees">—</b><span>a year, at your team's cost</span></div>
+            <div><b id="calc-fte">—</b><span>full-time roles' worth of work</span></div>
+          </output>
+        </form>
+        <p class="calc__note" id="calc-note">Based on 250 working days and an 8-hour day. It is an estimate of the opportunity, not a quote; the diagnostic replaces it with measured numbers. <a class="link" href="/contact/">Book a diagnostic →</a></p>
+      </div>
+    </section>
+
     <section class="section" id="insights" aria-labelledby="insights-h">
       <div class="wrap">
         <div class="sec-head">
@@ -183,15 +232,21 @@ const rows = industries.map((ind) => ({
       <div class="wrap">
         <div class="sec-head">
           <span class="label">Questions</span>
-          <div><h2 id="faq-h">Straight answers.</h2></div>
+          <div><h2 id="faq-h">Straight answers.</h2><p>More on the <a class="link" href="/approach/#faq">approach page</a>.</p></div>
         </div>
         <div class="faq">
-          {faqs.map((f, i) => (
+          {faqs.slice(0, 6).map((f, i) => (
             <details open={i === 0}>
               <summary>{f.q}</summary>
               <p>{f.a}</p>
             </details>
           ))}
+        </div>
+        <div class="askai">
+          <span class="label">Ask an AI assistant about us</span>
+          <a class="btn btn--ghost" href={`https://chatgpt.com/?q=${encodeURIComponent(askPrompt)}`} rel="noopener noreferrer" target="_blank">ChatGPT</a>
+          <a class="btn btn--ghost" href={`https://www.perplexity.ai/search?q=${encodeURIComponent(askPrompt)}`} rel="noopener noreferrer" target="_blank">Perplexity</a>
+          <a class="btn btn--ghost" href={`https://claude.ai/new?q=${encodeURIComponent(askPrompt)}`} rel="noopener noreferrer" target="_blank">Claude</a>
         </div>
       </div>
     </section>
@@ -228,6 +283,26 @@ const rows = industries.map((ind) => ({
         for (let n = 1; n <= next.length; n++) { el.textContent = next.slice(0, n); await wait(48 + Math.random() * 46); }
       }
     };
+    run();
+  }
+
+  // The hours calculator.
+  const calc = document.getElementById("calc") as HTMLFormElement | null;
+  if (calc) {
+    const fmt = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 });
+    const rupees = (n: number) => (n >= 1e7 ? `₹${(n / 1e7).toFixed(1)} crore` : n >= 1e5 ? `₹${(n / 1e5).toFixed(1)} lakh` : `₹${fmt.format(n)}`);
+    const set = (id: string, v: string) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    const run = () => {
+      const f = new FormData(calc);
+      const num = (k: string) => Math.max(0, Number(f.get(k)) || 0);
+      const hours = num("people") * num("hours") * 250 * (Math.min(100, num("share")) / 100);
+      const fte = hours / (8 * 250);
+      set("calc-hours", fmt.format(Math.round(hours)));
+      set("calc-rupees", rupees(fte * num("cost") * 12));
+      set("calc-fte", fte.toFixed(1));
+    };
+    calc.addEventListener("input", run);
+    calc.addEventListener("submit", (e) => e.preventDefault());
     run();
   }
 

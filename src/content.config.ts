@@ -24,6 +24,12 @@ const work = defineCollection({
     services: z.array(z.string()).default([]),
     principles: z.array(z.string()).default([]),
     tags: z.array(z.string()).default([]),
+    // Fact sheet and template fields. All optional: only stated when known.
+    systems: z.array(z.string()).default([]),
+    timeToLive: z.string().optional(),
+    withPeople: z.string().optional(),
+    nextUp: z.string().optional(),
+    faqs: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
   }),
 });
 

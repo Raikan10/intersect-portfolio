@@ -1,8 +1,6 @@
 ---
 import Mark from "./Mark.astro";
-import { site, nav } from "../data/site";
-import { getWork } from "../lib/markdown";
-const work = (await getWork()).slice(0, 4);
+import { site, nav, industryPages } from "../data/site";
 const year = new Date().getFullYear();
 ---
 <footer class="footer">
@@ -10,18 +8,19 @@ const year = new Date().getFullYear();
     <div class="footer__top">
       <div class="footer__brand">
         <a class="nav__brand" href="/"><Mark /><span>{site.name}</span></a>
-        <p>An AI transformation firm. We redesign how work gets done, then build the AI that runs it.</p>
+        <p>An AI transformation firm in Coimbatore, Tamil Nadu. We fix how work moves, then ship AI on the systems you already run.</p>
       </div>
       <div>
         <h4>Site</h4>
         <ul>
           {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+          <li><a href="/thesis/">Thesis</a></li>
           <li><a href="/contact/">Contact</a></li>
         </ul>
       </div>
       <div>
-        <h4>Work</h4>
-        <ul>{work.map((w) => <li><a href={`/work/${w.id}/`}>{w.data.sector}<i class="ix-slash"></i>{w.data.function}</a></li>)}</ul>
+        <h4>Industries</h4>
+        <ul>{industryPages.map((i) => <li><a href={`/industries/${i.id}/`}>{i.title.replace(/^AI for /, "").replace(/^./, (c) => c.toUpperCase())}</a></li>)}</ul>
       </div>
       <div>
         <h4>Talk to us</h4>
@@ -34,7 +33,7 @@ const year = new Date().getFullYear();
     </div>
     <div class="footer__bottom">
       <span>© {year} {site.name}. buildintersect.com</span>
-      <span>India<i class="ix-slash"></i>UK<i class="ix-slash"></i>Worldwide</span>
+      <span>Coimbatore, Tamil Nadu<i class="ix-slash"></i>India<i class="ix-slash"></i>UK</span>
     </div>
   </div>
 </footer>

@@ -39,4 +39,4 @@ There is a second effect worth knowing. AI makes routine work cheaper, so the hu
 - **Measure hours, not features.** Hours returned and errors avoided are what tell you the project worked.
 - **Budget for the rollout.** Plan for training and a few weeks of support after go-live, not just the build.
 
-That is why every [engagement](/services/) we run includes the rollout, and why we stay until the team uses it without us.
+That is why every [engagement](/approach/) we run includes the rollout, and why we stay until the team uses it without us.

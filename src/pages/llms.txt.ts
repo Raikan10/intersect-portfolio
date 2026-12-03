@@ -1,6 +1,6 @@
 // llms.txt (https://llmstxt.org): a short, link-first map of the site for LLMs.
 import type { APIRoute } from "astro";
-import { site, services, faqs, proof, heroPhrases } from "../data/site";
+import { site, services, faqs, proof, heroPhrases, industryPages, process, thesis } from "../data/site";
 import { getWork, getInsights, agentIntroMd } from "../lib/markdown";
 
 export const GET: APIRoute = async () => {
@@ -13,14 +13,16 @@ export const GET: APIRoute = async () => {
     "",
     site.tagline,
     "",
+    thesis.line,
+    "",
     "Every page on this site has a plain markdown version at the same path with a .md suffix. The full site in one file is at /llms-full.txt. Facts here are kept in sync with the HTML pages.",
     "",
     "Key facts:",
     "- What: AI transformation firm: process redesign, AI automation, AI reporting and advisory",
     `- Founder: Ajay Rajnikanth (software engineer, operator, IESE MBA)`,
-    "- Where: India first, on site with clients; also the UK and Europe. Based in Coimbatore, India.",
+    "- Where: based in Coimbatore, Tamil Nadu, India. On site with clients across India; also the UK and Europe",
     `- Who we work with: ${heroPhrases.map((p) => p.replace(/\.$/, "")).join(", ")}; distribution, retail, manufacturing, healthcare and services`,
-    "- Engagement model: free AI readiness assessment, then fixed-price builds; no open-ended retainers",
+    `- Engagement model: ${process.map((p) => p.name).join(", then ")}. The first diagnostic is free; builds are fixed-price; no open-ended retainers. Work is done by forward deployed engineers on site with the client`,
     `- Contact: ${u("/contact/")} or ${site.email}`,
     `- Hiring: ${site.hiringEmail} (Forward Deployed Engineers)`,
     "",
@@ -35,7 +37,10 @@ export const GET: APIRoute = async () => {
     "## Pages",
     "",
     `- [Home](${u("/index.md")}): what ${site.name} does, services, industries, case studies, FAQ`,
-    `- [Services](${u("/services.md")}): ${services.map((s) => s.name).join(", ")}`,
+    `- [Approach](${u("/approach.md")}): diagnose, build, adopt; ${services.map((s) => s.name).join(", ")}`,
+    `- [Thesis](${u("/thesis.md")}): what we believe about AI in Indian companies, and the principles we work by`,
+    `- [Industries](${u("/industries.md")}): ${industryPages.map((i) => i.title).join("; ")}`,
+    ...industryPages.map((i) => `  - [${i.title}](${u(`/industries/${i.id}.md`)})`),
     `- [Case studies](${u("/work.md")}): results with status and numbers`,
     `- [Insights](${u("/insights.md")}): short answers on using AI in a business`,
     `- [About](${u("/about.md")}): the founder and how we decide what to build`,

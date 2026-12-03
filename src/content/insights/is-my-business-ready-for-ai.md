@@ -41,4 +41,4 @@ Answer each question yes or no. There is no score. The point is to see where you
 
 Mostly yes on the work and data questions means you have a good first project. A no on question 7 is the most common blocker, and no technology fixes it.
 
-If you want a second pair of eyes, our [AI readiness assessment](/services/#ai-readiness-assessment) works through these with you on one real task. The first one has no fee.
+If you want a second pair of eyes, our [AI readiness assessment](/approach/#ai-readiness-assessment) works through these with you on one real task. The first one has no fee.

@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { site, industries } from "../../data/site";
+import { site, industries, functions } from "../../data/site";
 import { breadcrumbs } from "../../lib/schema";
 import { getWork } from "../../lib/markdown";
 
@@ -28,9 +28,13 @@ const industryName = (id: string) => industries.find((i) => i.id === id)?.name ?
     </section>
     <section class="section section--mist">
       <div class="wrap">
-        <div class="cases">
+        <div class="filters" id="filters" hidden>
+          <div role="group" aria-label="Filter by industry"><span class="label">Industry</span><button type="button" data-k="industry" data-v="" aria-pressed="true">All</button>{industries.filter((i) => work.some((w) => w.data.industry === i.id)).map((i) => <button type="button" data-k="industry" data-v={i.id} aria-pressed="false">{i.name}</button>)}</div>
+          <div role="group" aria-label="Filter by function"><span class="label">Function</span><button type="button" data-k="function" data-v="" aria-pressed="true">All</button>{functions.filter((f) => work.some((w) => w.data.function === f)).map((f) => <button type="button" data-k="function" data-v={f} aria-pressed="false">{f}</button>)}</div>
+        </div>
+        <div class="cases" id="cases">
           {work.map((e) => (
-            <a class="case" href={`/work/${e.id}/`}>
+            <a class="case" href={`/work/${e.id}/`} data-industry={e.data.industry} data-function={e.data.function}>
               <div class="tags"><span class="tag">{industryName(e.data.industry)}</span><span class="tag tag--plain">{e.data.function}</span><span class="tag tag--plain">{e.data.status}</span></div>
               <h3>{e.data.title}</h3>
               <p class="summary">{e.data.result}</p>
@@ -42,3 +46,21 @@ const industryName = (id: string) => industries.find((i) => i.id === id)?.name ?
     </section>
   </main>
 </BaseLayout>
+
+<script>
+  // Filter case studies by industry and function. Without JavaScript every case shows.
+  const box = document.getElementById("filters");
+  const cards = [...document.querySelectorAll<HTMLElement>("#cases .case")];
+  if (box) {
+    box.hidden = false;
+    const sel: Record<string, string> = { industry: "", function: "" };
+    box.addEventListener("click", (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>("button[data-k]");
+      if (!b) return;
+      const k = b.dataset.k!;
+      sel[k] = b.dataset.v || "";
+      box.querySelectorAll<HTMLButtonElement>(`button[data-k="${k}"]`).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      cards.forEach((c) => { c.hidden = (!!sel.industry && c.dataset.industry !== sel.industry) || (!!sel.function && c.dataset.function !== sel.function); });
+    });
+  }
+</script>

@@ -1,8 +1,8 @@
 ---
-title: "Leadership sales reporting, live six days after the first meeting"
+title: "A working sales dashboard for leadership, six days after the first meeting"
 client: "A mid-size electrical components manufacturer"
 sector: "Manufacturing"
-summary: "Sales data sat in decades-old software and leadership waited on manual reports. Six days after the first meeting, they were drilling from plant to product to customer and asking questions of the data in plain language from their phones."
+summary: "Sales data sat in decades-old software and leadership waited on manual reports. Six days after the first meeting, a working demo had them drilling from plant to product to customer and asking questions of the data in plain language from their phones."
 function: "Sales"
 industry: manufacturing
 challenge: "Sales data for a multi-plant manufacturer lived in decades-old software. Leadership waited on manual reports."
@@ -12,7 +12,7 @@ published: 2026-10-22
 services: ["ai-reporting", "ai-automation"]
 principles: ["removes-steps", "fixed-scope"]
 status: "Live, expanding"
-order: 4
+order: 7
 metrics:
   - value: "6 days"
     label: "first meeting to working demo"
@@ -21,6 +21,7 @@ metrics:
   - value: "3"
     label: "workstreams agreed after the demo"
 tags: ["MIS", "sales reporting", "manufacturing", "legacy systems"]
+timeToLive: "6 days to a working demo"
 ---
 
 ## The challenge

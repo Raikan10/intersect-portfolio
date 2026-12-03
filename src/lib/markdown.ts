@@ -1,9 +1,9 @@
 // Plain-markdown versions of every page, for agents and LLM crawlers.
-// Served at <page>.md (for example /index.md, /services.md, /work/<slug>.md,
+// Served at <page>.md (for example /index.md, /approach.md, /work/<slug>.md,
 // /insights/<slug>.md) and concatenated into /llms-full.txt.
 
 import { getCollection, type CollectionEntry } from "astro:content";
-import { site, founder, principles, services, industries, process, audiences, faqs, proof, heroPhrases } from "../data/site";
+import { site, founder, principles, services, industries, industryPages, process, audiences, faqs, proof, heroPhrases, thesis, pillars, rules } from "../data/site";
 
 const abs = (path: string) => new URL(path, site.url).href;
 const day = (d: Date) => d.toISOString().slice(0, 10);
@@ -70,7 +70,52 @@ export function industriesMd() {
 }
 
 export function processMd() {
-  return process.map((p, i) => `${i + 1}. **${p.name}.** ${p.body}`).join("\n");
+  return process.map((p, i) => `${i + 1}. **${p.name}** (${p.duration}). ${p.body}`).join("\n");
+}
+
+export function industryPageMd(page: (typeof industryPages)[number]) {
+  return getWork().then((work) => {
+    const cases = work.filter((w) => w.data.industry === page.id);
+    return [
+      frontmatter(`${page.title} | ${site.name}`, `/industries/${page.id}/`, page.intro),
+      `# ${page.h1}`,
+      "",
+      page.intro,
+      "",
+      "## The problems worth fixing first",
+      "",
+      ...page.problems.map((p) => `- ${p}`),
+      "",
+      ...(cases.length ? ["## Case studies", "", ...cases.map(workSummaryMd), ""] : []),
+      "## Systems we work with",
+      "",
+      ...page.systems.map((s) => `- ${s}`),
+      "",
+      "## A first project",
+      "",
+      page.firstProject,
+      "",
+      "## How success is measured",
+      "",
+      ...page.measures.map((m) => `- ${m}`),
+      "",
+      "## Questions",
+      "",
+      ...page.faqs.map((f) => `### ${f.q}\n\n${f.a}\n`),
+      contactMd(),
+      "",
+    ].join("\n");
+  });
+}
+
+export function industriesIndexMd() {
+  return [
+    frontmatter(`Industries | ${site.name}`, "/industries/", "AI transformation by industry: manufacturers, distributors, retail chains, hospitals and clinics."),
+    "# Industries",
+    "",
+    ...industryPages.map((i) => `- [${i.title}](${abs(`/industries/${i.id}.md`)}): ${i.intro}`),
+    "",
+  ].join("\n");
 }
 
 export function faqMd() {
@@ -84,7 +129,7 @@ export function contactMd() {
     `- Enquiry form: ${abs("/contact/")}`,
     `- Email: ${site.email}`,
     `- LinkedIn: ${site.linkedin}`,
-    "- Where: anywhere in the world, on site or remote",
+    "- Where: based in Coimbatore, Tamil Nadu; on site across India, and remote for the UK and Europe",
     "",
     "Start with one line on the task that costs your team the most hours. The first AI readiness assessment has no fee.",
   ].join("\n");
@@ -109,6 +154,10 @@ export async function homeMd() {
     "",
     site.description,
     "",
+    `**${thesis.line}** ${thesis.against}`,
+    "",
+    ...pillars.map((p) => `- **${p.name}.** ${p.body}`),
+    "",
     "## Results",
     "",
     ...proof.map((p) => `- **${p.value}**: ${p.label}. [Case study](${abs(`/work/${p.work}.md`)})`),
@@ -123,7 +172,7 @@ export async function homeMd() {
     "",
     "## Industries",
     "",
-    industriesMd(),
+    ...industryPages.map((i) => `- [${i.title}](${abs(`/industries/${i.id}.md`)}): ${i.intro}`),
     "",
     "## How an engagement runs",
     "",
@@ -146,18 +195,24 @@ export async function homeMd() {
   ].join("\n");
 }
 
-export function servicesPageMd() {
+export function approachPageMd() {
   return [
-    frontmatter(`Approach and services | ${site.name}`, "/services/", "How Intersect works: a free AI readiness assessment, fixed-price AI automation, AI reporting and a company knowledge base, and advisory for founders, families and investors."),
-    "# AI consulting services",
+    frontmatter(`Approach: diagnose, build, adopt | ${site.name}`, "/approach/", "How Intersect runs an AI transformation: diagnose how the work moves, build the AI on the systems you already run, and stay until your team adopts it."),
+    "# Diagnose. Build. Adopt.",
     "",
-    "Every engagement starts with one problem and ends with something your team runs without us.",
-    "",
-    servicesMd(),
+    "No six-month strategy phase and no slide deck that stops at the recommendation. We find the one process worth fixing, build the AI that runs it on the systems you already have, and stay until your team uses it without us.",
     "",
     "## How an engagement runs",
     "",
     processMd(),
+    "",
+    "## The rules we hold ourselves to",
+    "",
+    ...rules.map((r) => `- ${r}`),
+    "",
+    "## What you can buy",
+    "",
+    servicesMd(),
     "",
     "## Industries",
     "",
@@ -172,12 +227,34 @@ export function servicesPageMd() {
   ].join("\n");
 }
 
+export function thesisMd() {
+  return [
+    frontmatter(`Thesis | ${site.name}`, "/thesis/", thesis.line),
+    `# ${thesis.line}`,
+    "",
+    thesis.against,
+    "",
+    "AI added on top of a broken process adds a step. The value is in redesigning the work first: separating what is completely standard from what needs a person, automating the standard part on the systems the company already runs, and staying until people use it. A system nobody uses is a cost, not a result.",
+    "",
+    "## What we have not changed our minds on",
+    "",
+    principlesMd(),
+    "",
+    "## What you can hold us to",
+    "",
+    ...pillars.map((p) => `- **${p.name}.** ${p.body}`),
+    "",
+    contactMd(),
+    "",
+  ].join("\n");
+}
+
 export function aboutMd() {
   return [
     frontmatter(`About | ${site.name}`, "/about/", `About ${site.name} and its founder ${founder.name}.`),
     `# About ${site.name}`,
     "",
-    `${site.name} is an AI consulting practice working with businesses anywhere in the world. ${founder.name} leads every engagement and brings in specialists where a job needs them.`,
+    `${site.name} is an AI transformation firm based in Coimbatore, Tamil Nadu, working with companies across India and in the UK and Europe. ${founder.name} leads every engagement and brings in specialists where a job needs them.`,
     "",
     `## ${founder.name}, ${founder.role}`,
     "",
@@ -228,10 +305,16 @@ export function workEntryMd(entry: CollectionEntry<"work">) {
     `- Approach: ${d.approach}`,
     `- Result: ${d.result}`,
     "",
+    ...(d.systems.length ? [`- Built on: ${d.systems.join(", ")}`] : []),
+    ...(d.timeToLive ? [`- Time to live: ${d.timeToLive}`] : []),
+    "",
     d.summary,
     "",
     (entry.body ?? "").trim(),
     "",
+    ...(d.withPeople ? ["## What stays with people", "", d.withPeople, ""] : []),
+    ...(d.nextUp ? ["## Next up", "", d.nextUp, ""] : []),
+    ...(d.faqs.length ? ["## Questions", "", ...d.faqs.map((f) => `### ${f.q}\n\n${f.a}\n`)] : []),
   ].join("\n");
 }
 

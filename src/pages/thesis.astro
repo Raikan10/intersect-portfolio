@@ -1,0 +1,57 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site, thesis, principles, pillars } from "../data/site";
+import { breadcrumbs } from "../lib/schema";
+
+const description = "Intersect's thesis: every Indian company will run on AI, and the first to get there will be the ones that fixed how their work moves. What we believe and have not changed our minds on.";
+---
+<BaseLayout title="Thesis" description={description} markdown="/thesis.md" ogType="article" schema={[
+  { "@type": "Article", "@id": `${site.url}/thesis/#article`, headline: "Intersect's thesis", description, url: `${site.url}/thesis/`, author: { "@id": `${site.url}/#founder` }, publisher: { "@id": `${site.url}/#organization` }, inLanguage: "en" },
+  breadcrumbs([{ name: "Home", path: "/" }, { name: "Thesis", path: "/thesis/" }]),
+]}>
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <span class="crumbs"><a href="/">Home</a><i class="ix-slash"></i>Thesis</span>
+        <h1>{thesis.line}</h1>
+        <p class="intro">{thesis.against}</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="label">The argument</span>
+          <div class="prose">
+            <p>Most companies in India now have access to capable AI. Very few have changed how their work gets done. The tools sit on top of the same approvals, the same re-keying between Tally, the ERP and a spreadsheet, and the same reports that arrive after the decision.</p>
+            <p>AI added to that adds a step. The value is in the redesign: who asks, who answers, where the work waits, which part is completely standard and which part needs a person. Once that is written down, the standard part can be automated and the exceptions can reach the right person with the context attached.</p>
+            <p>That work cannot be done from a slide deck or a specification. It is done by sitting with the people who do the work, building on the systems they already run, and staying until they use what was built. A system nobody uses is a cost, not a result.</p>
+            <p>So we measure ourselves the way our clients measure their business: in hours returned, rupees recovered and leads converted, with the working shown.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section section--mist">
+      <div class="wrap">
+        <div class="sec-head"><span class="label">What we have not changed our minds on</span><div><h2>Six beliefs.</h2></div></div>
+        <div class="list">
+          {principles.map((p, i) => (
+            <article class="list__item" id={p.id}><span class="label label--blue">0{i + 1}</span><div><h3>{p.title}</h3><p>{p.body}</p></div><span></span></article>
+          ))}
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head"><span class="label">What it means for you</span><div><h2>Three things you can hold us to.</h2></div></div>
+        <ol class="pillars">{pillars.map((p, i) => <li><span class="label label--blue">0{i + 1}</span><h3>{p.name}</h3><p>{p.body}</p></li>)}</ol>
+      </div>
+    </section>
+    <section class="close on-dark">
+      <div class="wrap">
+        <h2>Start with one problem.</h2>
+        <p>Tell us the task that costs your team the most hours. The first diagnostic has no fee.</p>
+        <div class="actions"><a class="btn btn--white ix-notch" href="/contact/">Book a diagnostic</a><a class="btn btn--ghost" href="/approach/">How we work</a></div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

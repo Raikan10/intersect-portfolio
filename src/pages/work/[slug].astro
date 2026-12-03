@@ -1,8 +1,9 @@
 ---
 import { render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { services, principles, industries } from "../../data/site";
-import { breadcrumbs, caseStudy } from "../../lib/schema";
+import { services, principles, industries, industryPages } from "../../data/site";
+import { breadcrumbs, caseStudy, faqPage } from "../../lib/schema";
+import { site } from "../../data/site";
 import { getWork, getInsights } from "../../lib/markdown";
 
 export async function getStaticPaths() {
@@ -20,20 +21,23 @@ const { Content } = await render(entry);
 const insights = (await getInsights()).filter((i) => i.data.related.includes(entry.id));
 const industryName = industries.find((i) => i.id === d.industry)?.name ?? d.sector;
 
+const industryPage = industryPages.find((p) => p.id === d.industry);
 const connected = [
-  ...d.services.map((id) => services.find((s) => s.id === id)).filter((s) => s !== undefined).map((s) => ({ name: s.name, type: "Service", href: `/services/#${s.id}` })),
+  ...(industryPage ? [{ name: industryPage.title, type: "Industry", href: `/industries/${industryPage.id}/` }] : []),
+  ...d.services.map((id) => services.find((s) => s.id === id)).filter((s) => s !== undefined).map((s) => ({ name: s.name, type: "Service", href: `/approach/#${s.id}` })),
   ...insights.map((i) => ({ name: i.data.title, type: "Insight", href: `/insights/${i.id}/` })),
-  ...d.principles.map((id) => principles.find((p) => p.id === id)).filter((p) => p !== undefined).map((p) => ({ name: p.title, type: "Principle", href: `/services/#${p.id}` })),
+  ...d.principles.map((id) => principles.find((p) => p.id === id)).filter((p) => p !== undefined).map((p) => ({ name: p.title, type: "Principle", href: `/approach/#${p.id}` })),
 ];
 ---
 <BaseLayout title={d.title} description={d.summary} markdown={`/work/${entry.id}.md`} ogType="article" schema={[
   caseStudy({ title: d.title, summary: d.summary, path, tags: d.tags, published: d.published }),
   breadcrumbs([{ name: "Home", path: "/" }, { name: "Case studies", path: "/work/" }, { name: d.title, path }]),
+  ...(d.faqs.length ? [faqPage(`${site.url}${path}#faq`, d.faqs)] : []),
 ]}>
   <main>
     <section class="page-head">
       <div class="wrap">
-        <span class="crumbs"><a href="/work/">Work</a><i class="ix-slash"></i>{industryName}<i class="ix-slash"></i>{d.function}</span>
+        <span class="crumbs"><a href="/work/">Work</a><i class="ix-slash"></i>{industryPage ? <a href={`/industries/${industryPage.id}/`}>{industryName}</a> : industryName}<i class="ix-slash"></i>{d.function}</span>
         <h1>{d.title}</h1>
         <p class="intro">{d.summary}</p>
         <div class="tags ixnote"><span class="tag">{d.client}</span><span class="tag tag--plain">{d.status}</span></div>
@@ -46,11 +50,23 @@ const connected = [
       <div class="article">
         <div>
           <dl class="glance">
+            <div><dt>Client</dt><dd>{d.client}</dd></div>
+            {d.systems.length > 0 && <div><dt>Built on</dt><dd>{d.systems.join(" · ")}</dd></div>}
+            {d.timeToLive && <div><dt>Time to live</dt><dd>{d.timeToLive}</dd></div>}
+            <div><dt>Status</dt><dd>{d.status}</dd></div>
             <div><dt>Challenge</dt><dd>{d.challenge}</dd></div>
             <div><dt>Approach</dt><dd>{d.approach}</dd></div>
             <div><dt>Result</dt><dd>{d.result}</dd></div>
           </dl>
           <div class="prose"><Content /></div>
+          {d.withPeople && <div class="stays"><span class="label label--blue">What stays with people</span><p>{d.withPeople}</p></div>}
+          {d.nextUp && <div class="stays"><span class="label label--blue">Next up</span><p>{d.nextUp}</p></div>}
+          {d.faqs.length > 0 && (
+            <div class="case-faq" id="faq">
+              <h2>Questions</h2>
+              <div class="faq">{d.faqs.map((f, i) => <details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+            </div>
+          )}
         </div>
         <aside aria-label="Related">
           <span class="label">Connected</span>

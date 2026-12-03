@@ -1,0 +1,98 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { site, industryPages, industries, process } from "../../data/site";
+import { breadcrumbs, faqPage } from "../../lib/schema";
+import { getWork, getInsights } from "../../lib/markdown";
+
+export function getStaticPaths() {
+  return industryPages.map((page) => ({ params: { slug: page.id }, props: { page } }));
+}
+
+const { page } = Astro.props;
+const path = `/industries/${page.id}/`;
+const cases = (await getWork()).filter((w) => w.data.industry === page.id);
+const insightId = industries.find((i) => i.id === page.id)?.insight;
+const insight = (await getInsights()).find((i) => i.id === insightId);
+const description = `${page.intro.split(". ")[0]}. Intersect builds AI on the systems you already run, with case studies and results.`;
+---
+<BaseLayout title={page.title} description={description} markdown={`/industries/${page.id}.md`} schema={[
+  {
+    "@type": "Service",
+    "@id": `${site.url}${path}#service`,
+    name: page.title,
+    description: page.intro,
+    serviceType: "AI transformation",
+    provider: { "@id": `${site.url}/#organization` },
+    areaServed: site.areaServed.map((name) => ({ "@type": "Place", name })),
+    url: `${site.url}${path}`,
+  },
+  faqPage(`${site.url}${path}#faq`, page.faqs),
+  breadcrumbs([{ name: "Home", path: "/" }, { name: "Industries", path: "/industries/" }, { name: page.title, path }]),
+]}>
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <span class="crumbs"><a href="/">Home</a><i class="ix-slash"></i><a href="/industries/">Industries</a><i class="ix-slash"></i>{page.title}</span>
+        <h1>{page.h1}</h1>
+        <p class="intro">{page.intro}</p>
+        <div class="actions ixnote"><a class="btn btn--blue ix-notch" href="/contact/">Book a diagnostic</a>{cases.length > 0 && <a class="btn btn--ghost" href="#work">See the work</a>}</div>
+      </div>
+    </section>
+
+    <section class="section" id="problems">
+      <div class="wrap">
+        <div class="sec-head"><span class="label">What we usually find</span><div><h2>The problems worth fixing first.</h2></div></div>
+        <ul class="findings">{page.problems.map((p) => <li>{p}</li>)}</ul>
+      </div>
+    </section>
+
+    {cases.length > 0 && (
+      <section class="section section--mist" id="work">
+        <div class="wrap">
+          <div class="sec-head"><span class="label">Work</span><div><h2>What changed, stated plainly.</h2></div></div>
+          <div class="cases">
+            {cases.map((e) => (
+              <a class="case" href={`/work/${e.id}/`}>
+                <div class="tags"><span class="tag">{e.data.function}</span><span class="tag tag--plain">{e.data.status}</span></div>
+                <h3>{e.data.title}</h3>
+                <p class="summary">{e.data.result}</p>
+                {e.data.metrics[0] && <div class="case__metric"><b>{e.data.metrics[0].value}</b><span>{e.data.metrics[0].label}</span></div>}
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section class="section" id="how">
+      <div class="wrap">
+        <div class="sec-head"><span class="label">How it works</span><div><h2>Built on what you already run.</h2></div></div>
+        <div class="facts">
+          <div><span class="label">Systems we work with</span><ul>{page.systems.map((s) => <li>{s}</li>)}</ul></div>
+          <div><span class="label">A first project</span><p>{page.firstProject}</p></div>
+          <div><span class="label">How success is measured</span><ul>{page.measures.map((m) => <li>{m}</li>)}</ul></div>
+        </div>
+        <ol class="stages stages--compact">
+          {process.map((p, i) => <li class="stage"><span class="label label--blue">0{i + 1}</span><h3>{p.name}</h3><span class="stage__time">{p.duration}</span></li>)}
+        </ol>
+        <p class="more"><a class="link" href="/approach/">How an engagement runs →</a></p>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="wrap">
+        <div class="sec-head"><span class="label">Questions</span><div><h2>What people ask us.</h2></div></div>
+        <div class="faq">{page.faqs.map((f, i) => <details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+        {insight && <p class="more">Further reading: <a class="link" href={`/insights/${insight.id}/`}>{insight.data.title}</a></p>}
+      </div>
+    </section>
+
+    <section class="close on-dark">
+      <div class="wrap">
+        <h2>Start with one problem.</h2>
+        <p>Tell us the task that costs your team the most hours. The first diagnostic has no fee, and you keep the plan whether or not you hire us.</p>
+        <div class="actions"><a class="btn btn--white ix-notch" href="/contact/">Book a diagnostic</a><a class="btn btn--ghost" href={`mailto:${site.email}`}>{site.email}</a></div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

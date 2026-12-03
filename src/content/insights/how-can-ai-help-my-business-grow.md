@@ -38,4 +38,4 @@ AI will not fix a process nobody has written down. If two people do the same job
 
 Pick the one task that costs your team the most hours every week and is mostly the same every time. Map how it really runs today, including the waiting and re-work. Then automate only the parts that are completely standard.
 
-That is what our [AI readiness assessment](/services/#ai-readiness-assessment) does, and the first one has no fee.
+That is what our [AI readiness assessment](/approach/#ai-readiness-assessment) does, and the first one has no fee.

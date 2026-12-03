@@ -12,7 +12,7 @@ published: 2026-12-02
 services: ["ai-automation"]
 principles: ["fixed-scope", "removes-steps"]
 status: "Shipped, used live"
-order: 6
+order: 9
 metrics:
   - value: "~7 weeks"
     label: "from scope to App Store approval"
@@ -21,6 +21,8 @@ metrics:
   - value: "Day 1"
     label: "live at the retreat"
 tags: ["mobile app", "handwriting recognition", "audio", "events", "founders"]
+systems: ["iPhone app", "Operator dashboard"]
+timeToLive: "About 7 weeks"
 ---
 
 ## The challenge

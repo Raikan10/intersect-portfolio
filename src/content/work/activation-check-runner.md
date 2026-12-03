@@ -21,6 +21,7 @@ metrics:
   - value: "0"
     label: "third-party dependencies"
 tags: ["automation", "human in the loop", "operations", "browser automation"]
+withPeople: "The operator solves the captcha. Everything else, the queue, the parsing, retries and records, is done by the runner."
 ---
 
 ## The challenge

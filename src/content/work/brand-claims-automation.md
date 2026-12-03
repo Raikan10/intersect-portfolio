@@ -12,7 +12,7 @@ published: 2026-12-02
 services: ["ai-automation", "ai-readiness-assessment"]
 principles: ["standard-vs-exceptions", "removes-steps", "messy-processes"]
 status: "Live"
-order: 2
+order: 3
 metrics:
   - value: "₹16 lakh"
     label: "a year of manual work automated"
@@ -21,6 +21,8 @@ metrics:
   - value: "0"
     label: "new hires needed as the stores grow"
 tags: ["claims", "reconciliation", "retail", "brand portals", "service parts", "back office"]
+systems: ["The chain's billing system", "Brand portals", "Service parts tracking"]
+withPeople: "The claims team handles the mismatches, the disputes with brands and anything the rules do not cover."
 ---
 
 ## The challenge

@@ -38,4 +38,4 @@ We have watched a team get better AI tools and produce the same output as before
 
 So the order is: fix ownership and approvals, remove the obvious steps, then add AI where the work is standard. Measure it in hours returned and errors avoided.
 
-If you want help finding the steps worth removing, start with an [AI readiness assessment](/services/#ai-readiness-assessment).
+If you want help finding the steps worth removing, start with an [AI readiness assessment](/approach/#ai-readiness-assessment).

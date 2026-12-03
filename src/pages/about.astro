@@ -3,7 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { site, founder, people } from "../data/site";
 import { breadcrumbs, ids } from "../lib/schema";
 
-const description = `${site.name} is an AI transformation firm founded by ${founder.name}. We redesign how work gets done in large enterprises and founder-led companies, then build the AI that runs it.`;
+const description = `${site.name} is an AI transformation firm founded by ${founder.name}. We sit with the teams doing the work in large enterprises and founder-led companies, fix how it moves, and ship AI on the systems they already run.`;
 ---
 <BaseLayout title="About" description={description} markdown="/about.md" schema={[
   { "@type": "AboutPage", "@id": `${site.url}/about/#page`, url: `${site.url}/about/`, name: `About ${site.name}`, mainEntity: { "@id": ids.person }, about: { "@id": ids.org } },
@@ -14,7 +14,7 @@ const description = `${site.name} is an AI transformation firm founded by ${foun
       <div class="wrap">
         <span class="crumbs"><a href="/">Home</a><i class="ix-slash"></i>About</span>
         <h1>An AI transformation firm, run by operators.</h1>
-        <p class="intro">Intersect works with leadership teams to redesign how work gets done and to build the AI systems that run it. We do the consulting and the engineering, and we stay through adoption.</p>
+        <p class="intro">Intersect sits with the people who do the work, fixes how it moves, and ships the AI that takes the standard parts off their hands. We do the consulting and the engineering, and we stay through adoption.</p>
       </div>
     </section>
 
@@ -26,7 +26,7 @@ const description = `${site.name} is an AI transformation firm founded by ${foun
             <p>Most organisations now have access to capable AI. Very few have changed how their work actually gets done. The tools sit on top of the same approvals, the same re-keying between systems and the same reports that arrive after the decision.</p>
             <p>Intersect starts from the work. We sit with the people who do it, map how it moves today, separate what is standard from what needs judgement, and redesign the flow. Then we build the AI and the integrations that run it, on the systems the organisation already uses, and we measure the result against a number agreed up front.</p>
             <p>We are operators as well as consultants and engineers. Ajay runs IT and operations across a group of businesses in distribution, retail, services and textiles, and most of what we offer clients was tested there first. That is also why we stay through adoption: we know a system is only finished when people use it.</p>
-            <p>Our clients range from large enterprises to founder-led companies, across distribution, retail, manufacturing, healthcare and services. We are based in India and work with clients in the UK and Europe.</p>
+            <p>Our clients range from large enterprises to founder-led companies, across distribution, retail, manufacturing, healthcare and services. We are based in Coimbatore, Tamil Nadu, work on site with clients across India, and also work with clients in the UK and Europe.</p>
             <p>The name comes from where the useful work happens: where an industry meets a function, and where a process meets the people who run it.</p>
           </div>
         </div>

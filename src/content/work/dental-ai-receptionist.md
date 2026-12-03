@@ -12,7 +12,7 @@ published: 2026-12-02
 services: ["ai-automation"]
 principles: ["standard-vs-exceptions", "adoption"]
 status: "Live"
-order: 3
+order: 5
 metrics:
   - value: "£12,000"
     label: "additional bookings (about ₹13 lakh)"
@@ -21,6 +21,9 @@ metrics:
   - value: "~44"
     label: "live conversations reviewed with reception"
 tags: ["customer response", "WhatsApp", "healthcare", "human in the loop", "evaluations"]
+systems: ["WhatsApp", "Practice management and booking system"]
+timeToLive: "Live since August 2026"
+withPeople: "Anything outside the receptionist's rules goes to the reception team with the conversation attached."
 ---
 
 ## The challenge

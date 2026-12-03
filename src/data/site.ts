@@ -5,9 +5,9 @@
 export const site = {
   name: "Intersect",
   url: "https://buildintersect.com",
-  tagline: "We redesign how work gets done, then build the AI that runs it.",
+  tagline: "We sit with the people who do the work, fix how it moves, and ship AI on the systems they already run.",
   description:
-    "Intersect is an AI transformation firm. We work with leadership teams to redesign how work moves across sales, operations, finance and customer service, then build the AI systems that run it on the software they already use. Our work spans large enterprises and founder-led companies, in India first.",
+    "Intersect is an AI transformation firm. Our engineers sit with the teams doing the work across sales, operations, finance and customer service, redesign how that work moves, and ship AI on the software they already use, measured in rupees. Our work spans large enterprises and founder-led companies, in India first.",
   location: {
     city: "Coimbatore",
     region: "Tamil Nadu",
@@ -51,9 +51,44 @@ export const founder = {
 // Results under the hero. Each links to the case study that backs it.
 // Shown on the home page, in llms.txt and in /index.md.
 export const proof = [
-  { value: "1,100+ hours", label: "A year saved on daily device checks at a distributor", work: "activation-check-runner" },
+  { value: "6% → 30%", label: "Lead-to-sale conversion for a smartphone distributor", work: "voice-lead-qualification" },
   { value: "₹16 lakh", label: "A year of claims work automated at a retail chain", work: "brand-claims-automation" },
+  { value: "1,100+ hours", label: "A year saved on daily device checks at a distributor", work: "activation-check-runner" },
   { value: "₹13 lakh", label: "In new bookings for a dental practice (£12,000)", work: "dental-ai-receptionist" },
+];
+
+// The belief the home page opens its argument with, and what we are against.
+export const thesis = {
+  line: "Every Indian company will run on AI. The first to get there will be the ones that fixed how their work moves.",
+  against: "Not a 200-slide strategy. Not a chatbot added on top of a broken process. Working systems, on the software you already run, measured in rupees.",
+};
+
+// Three principles, shown large on the home page.
+export const pillars = [
+  { name: "In the room", body: "Our forward deployed engineers sit with the people who do the work, at the sales desk, the accounts team and the store counter, and build from there." },
+  { name: "On what you have", body: "Tally, your ERP, WhatsApp and the sheets you already run. Nothing gets replaced unless it has to be." },
+  { name: "Measured in rupees", body: "Every engagement starts with a number agreed up front and ends with that number checked, the way our case studies show it." },
+];
+
+// Case studies featured on the home page, in order.
+export const featured = ["voice-lead-qualification", "brand-claims-automation", "tally-credit-control"];
+
+// How we work, as short rules. Shown as a wall on /approach/.
+export const rules = [
+  "Fix the work before the software.",
+  "Sit where the work happens.",
+  "Automate the standard. Route the exceptions.",
+  "Write the rules down.",
+  "Build on what is already there.",
+  "Every result is a number.",
+  "Show how the number was worked out.",
+  "Ship in weeks, not quarters.",
+  "Stay until it is used.",
+  "Say when not to build.",
+  "Fixed price, agreed up front. We do not sell hours.",
+  "Your data stays yours.",
+  "The person you meet does the work.",
+  "One problem first. Then the next.",
 ];
 
 // Who we work with. Half enterprise, half founder-led.
@@ -236,11 +271,33 @@ export const industries = [
 // Functions for the intersection grid on the home page.
 export const functions = ["Sales", "Operations", "Finance", "Customer", "Knowledge"] as const;
 
-// The order an engagement runs in. This one really is a sequence.
+// Between Build and Adopt there is a go/no-go: the system runs alongside the old
+// way, and it is rolled out only if it hits the number agreed in Diagnose.
+export const gate = "Before rollout, the system runs alongside the old way. It goes live only if it hits the number we agreed at the start. If it does not, you have spent weeks, not a year, and you keep what we learned.";
+
+// The order an engagement runs in: diagnose, build, adopt.
 export const process = [
-  { name: "Assess", body: "Half a day with the person who owns the problem. You leave with a costed plan and the payback stated." },
-  { name: "Build", body: "A fixed-scope build on the systems you already run, with the rules for exceptions written down." },
-  { name: "Run", body: "We stay through rollout and training until your team uses it without us, then hand over a run-book." },
+  {
+    id: "diagnose",
+    name: "Diagnose",
+    duration: "Half a day for one problem, 1 to 3 weeks for a function",
+    youGet: "A map of how the work moves today, what to automate and what to leave with people, and a costed plan with the payback stated.",
+    body: "We sit with the people who own the problem and map how the work really moves: who asks, who answers, where it waits and where it is re-typed. You leave with a costed plan and the payback stated, whether or not you hire us. The first one has no fee.",
+  },
+  {
+    id: "build",
+    name: "Build",
+    duration: "Usually 2 to 8 weeks",
+    youGet: "A working system on your own software, running alongside the old way first, with the rules for exceptions written down.",
+    body: "Forward deployed engineers build the system on the software you already run, at a fixed price for a defined scope. What is standard gets automated, what needs judgement goes to a person with the context attached, and the rules between the two are written down.",
+  },
+  {
+    id: "adopt",
+    name: "Adopt",
+    duration: "Through rollout, then light upkeep",
+    youGet: "Your team using it without us, the agreed number checked, and a run-book. Then the next problem.",
+    body: "We stay through rollout and training, watch people use it and fix what they trip on, and check the number we agreed at the start. Then we hand over a run-book and move to the next problem.",
+  },
 ];
 
 export const audiences = [
@@ -273,8 +330,24 @@ export const faqs = [
     a: "Usually not. Most of the value is in making the systems you already have talk to each other and in removing the manual steps between them. If a replacement is the right call, we will say so and help you choose.",
   },
   {
+    q: "Why not just use ChatGPT or Claude ourselves?",
+    a: "You should, and your team probably already does. Chat tools help a person do a task faster. They do not change how work moves between people and systems: who calls the lead, who approves the bill, which system the data lands in. That redesign, and the integration with Tally, the ERP and WhatsApp, is the part we do.",
+  },
+  {
+    q: "Who owns what you build?",
+    a: "Your data stays yours, and the system runs in your accounts or on your servers. You get the written rules and a run-book at handover, and who owns the code is set out in the agreement before work starts.",
+  },
+  {
+    q: "How much of our team's time does it take?",
+    a: "Half a day from the process owner to start, then short check-ins while we build. Most of our time is spent watching the work, not taking people away from it.",
+  },
+  {
     q: "How much does it cost?",
     a: "The first AI readiness assessment has no fee. Builds are a fixed price for a defined scope, agreed before work starts, with the payback stated in the plan. Ongoing work is a small maintenance fee or a monthly advisory fee. We avoid open-ended retainers.",
+  },
+  {
+    q: "What is a forward deployed engineer?",
+    a: "An engineer who works on site with the client, sitting with the people who do the work, and builds the software there rather than from a specification handed over by someone else. Our engineers map the process, build the system and stay through rollout.",
   },
   {
     q: "How are you different from a big consulting firm or an IT services company?",
@@ -285,8 +358,8 @@ export const faqs = [
     a: "Your data stays yours. Where it is sensitive, such as patient records, systems run in your own environment and on your own servers, and we write down what data each part of the system can see before it goes live.",
   },
   {
-    q: "Where do you work?",
-    a: "India first, on site wherever the client is, and remotely when that suits the job better. We also work with clients in the UK and Europe.",
+    q: "Where is Intersect based?",
+    a: "Intersect is based in Coimbatore, Tamil Nadu. We work on site wherever the client is in India, and remotely when that suits the job better. We also work with clients in the UK and Europe.",
   },
   {
     q: "How do I get started?",
@@ -296,7 +369,8 @@ export const faqs = [
 
 export const nav = [
   { href: "/work/", label: "Work" },
-  { href: "/services/", label: "Approach" },
+  { href: "/approach/", label: "Approach" },
+  { href: "/industries/", label: "Industries" },
   { href: "/insights/", label: "Insights" },
   { href: "/about/", label: "About" },
   { href: "/careers/", label: "Careers" },
@@ -334,4 +408,125 @@ export const hiringSteps = [
   { name: "A short call", body: "Thirty minutes with Ajay about the work you have done and the work we do." },
   { name: "A build task", body: "A real problem from one of our businesses, with the real data replaced by fake data. Ask us questions; that is part of it." },
   { name: "Show us", body: "Walk us through what you built, as if we were the client." },
+];
+
+// One page per industry at /industries/<id>/. Written for the buyer: the
+// problems, the systems we work with, what a first project looks like, how it
+// is measured, and the questions people ask before they hire us.
+export const industryPages = [
+  {
+    id: "manufacturing",
+    title: "AI for manufacturers in India",
+    h1: "AI for manufacturers, on the systems your plants already run.",
+    intro: "Sales and production numbers sit in old software, export paperwork is typed by hand, and reports reach leadership after the decision has been made. We fix how that work moves, then build the AI that runs it on Tally, your ERP and the plant's own records.",
+    problems: [
+      "Unit-wise sales, by plant, product and customer, compiled by hand every month",
+      "Export documents drafted from scratch and checked line by line",
+      "Plant records, weighbridge logs and the ERP that never agree",
+      "Commitments to buyers that slip because nobody sees them coming",
+    ],
+    systems: ["Tally and Tally Prime", "SAP, Oracle and older in-house ERPs", "Plant spreadsheets, weighbridge and machine logs", "Email and WhatsApp with buyers and dealers"],
+    firstProject: "One report or one document flow at one plant, with the number agreed before we start. Leadership usually sees a working version within weeks: in our manufacturing case study, the first sales dashboard was in front of leadership six days after the first meeting.",
+    measures: ["Hours of manual reporting removed each month", "Days from month-end to numbers in front of leadership", "Documents that leave the plant without an error"],
+    faqs: [
+      { q: "Can AI work with Tally or an old ERP?", a: "Yes. We read from the systems you already run, usually read-only to begin with, and build the reporting and automation alongside them. Replacing the ERP is rarely the first step and often not needed at all." },
+      { q: "Where should a manufacturer start with AI?", a: "With the report or document that costs the most hours and is checked most often. For most manufacturers that is sales MIS by plant and product, export paperwork, or reconciling plant records against the ERP." },
+      { q: "Does plant data have to leave our premises?", a: "No. Where data is sensitive, the system runs on your own servers or your own cloud account, and we write down what each part of it can see before it goes live." },
+    ],
+  },
+  {
+    id: "distribution",
+    title: "AI for distributors and wholesalers",
+    h1: "AI for distributors: more leads converted, credit under control, dealers answered faster.",
+    intro: "Distribution runs on thin margins and fast decisions: which lead to call, which dealer to bill, which claim to chase. We redesign those decisions with the people who make them, then build the agents and checks that make them every day, on Tally, WhatsApp and the brand portals you already use.",
+    problems: [
+      "Campaign leads that go cold before anyone calls them",
+      "Dealers billed past their credit limit while old dues are overdue",
+      "Daily checks on brand portals done by hand, device by device",
+      "Dealers waiting on price and stock answers the system already has",
+    ],
+    systems: ["Tally and Tally Prime", "Distributor ERPs", "Brand and OEM portals", "WhatsApp, voice calls and Google Sheets"],
+    firstProject: "One leak in the sales or cash cycle, such as lead follow-up, credit control or a daily manual check, fixed end to end in a few weeks with the before and after measured.",
+    measures: ["Lead-to-sale conversion", "Bills held for approval and overdue days", "Hours of manual checking removed each day"],
+    faqs: [
+      { q: "How can a distributor use AI?", a: "Start where money or time leaks every day: calling leads quickly, stopping bills to dealers who are over their limit, answering dealer queries, and replacing manual checks on brand portals. In our work, a Tamil voice agent took one distributor's lead-to-sale conversion from about 6% to about 30%." },
+      { q: "Can Tally stop billing a dealer who is over their credit limit?", a: "Yes. We put the check at the moment the bill is raised: the dealer's limit and overdue days are checked first, and risky bills are held and sent to the owner on WhatsApp to approve or reject with a single reply." },
+      { q: "Do AI voice agents work in Tamil and other Indian languages?", a: "Yes. Our lead-qualification agent calls in Tamil and costs about ₹8 for a typical two-minute call. The agent has to be built for the language and the pace of the conversation; generic calling services often are not." },
+    ],
+  },
+  {
+    id: "retail",
+    title: "AI for retail chains",
+    h1: "AI for retail chains: claims reconciled, every customer heard, every store on one view.",
+    intro: "A multi-store chain re-keys the same sale into its own system and every brand's portal, hears from few of its customers, and sees store performance weeks late. We redesign how that work moves across stores and the back office, then build the automation that runs it.",
+    problems: [
+      "Bills re-entered into brand portals and reconciled by a claims team",
+      "Customer complaints that are logged but never closed",
+      "Store staff working around software built for head office",
+      "Big software purchases made before the process is understood",
+    ],
+    systems: ["POS and billing systems", "Brand portals (Samsung, HP and others)", "ERP and accounting", "WhatsApp and voice with customers"],
+    firstProject: "One back-office flow, such as brand claims or customer feedback, automated across every store, with the exceptions routed to the right person and the result measured in hours and rupees.",
+    measures: ["Hours of re-entry and reconciliation removed", "Claims recovered and credit notes closed", "Complaints closed per store"],
+    faqs: [
+      { q: "How do retail chains automate brand claims?", a: "By bridging the chain's billing system and each brand's portal so bills are not re-keyed, reconciling both sides daily scheme by scheme, and sending only the mismatches to a person. For one 130-store chain this removed about 30 hours of manual work a day, worth roughly ₹16 lakh a year." },
+      { q: "Can AI call every customer for feedback after a purchase?", a: "Yes, if the agent is built for your customers' languages and every complaint goes back to the store with closure tracked. A generic calling service one chain tried first reached under 1% of customers." },
+      { q: "Should we fix our processes before buying a new ERP or CRM?", a: "Usually, yes. Mapping how work moves across stores and the back office shows which problems software will solve and which it will copy. We have run that process study for a 130-store chain before its software decision." },
+    ],
+  },
+  {
+    id: "healthcare",
+    title: "AI for hospitals and clinics",
+    h1: "AI for hospitals and clinics, with patient data kept on your own servers.",
+    intro: "Doctors write on paper while staff re-type it, patient enquiries arrive after hours, and patient data cannot leave the building. We design around those constraints, then build scribes and receptionists that work inside them.",
+    problems: [
+      "Consultation notes written by hand and re-typed by staff",
+      "Patient enquiries and bookings missed outside reception hours",
+      "Reception handovers that lose the context",
+      "Patient data that must stay on the hospital's own servers",
+    ],
+    systems: ["Paper records and hospital information systems", "Practice management software", "WhatsApp, phone and email", "On-premise servers"],
+    firstProject: "One department or one front desk, with the data rules written down first, running alongside the current process until the staff trust it.",
+    measures: ["Bookings and enquiries handled outside hours", "Minutes of typing removed per consultation", "Enquiries answered in the clinic's own tone"],
+    faqs: [
+      { q: "Can an AI scribe work in a hospital that still uses paper records?", a: "Yes. The scribe drafts the consultation note from the conversation for the doctor to check, and the hospital moves off paper at its own pace. It is built to run on the hospital's own servers." },
+      { q: "Can AI answer patient enquiries and bookings on WhatsApp?", a: "Yes. Our dental AI receptionist answers, books and reschedules inside the practice's own booking system, hands anything outside its rules to a person, and earned its way from watching to suggesting to replying on its own. It has added £12,000 (about ₹13 lakh) in bookings so far." },
+      { q: "Where does patient data go?", a: "Where possible it stays on your own servers. We write down what data each part of the system can see before it goes live." },
+    ],
+  },
+];
+
+
+// Before and after, shown as a table on the home page. Each row links to the case that proves it.
+export const beforeAfter = [
+  { before: "Campaign leads wait in a sheet until someone has time to call", after: "Every lead called in Tamil, and the serious ones sent to the nearest store", work: "voice-lead-qualification" },
+  { before: "Bills go out to dealers who are over their limit", after: "Risky bills held until the owner replies yes on WhatsApp", work: "tally-credit-control" },
+  { before: "Six people re-key bills into brand portals all day", after: "Bills bridged and reconciled automatically; people handle the exceptions", work: "brand-claims-automation" },
+  { before: "Device checks done by hand, one at a time, for five hours", after: "A batch runner does it in thirty minutes", work: "activation-check-runner" },
+  { before: "Complaints logged, mailed to the store, never closed", after: "Every customer called back, every complaint tracked to closure", work: "retail-feedback-voice-agent" },
+];
+
+// "Is this you?" on the home page.
+export const qualifier = [
+  "Your team re-types the same data between Tally, the ERP and a spreadsheet.",
+  "Leads, dealer queries or complaints wait on whoever has time.",
+  "Month-end numbers arrive after the decisions they were meant to inform.",
+  "You ran an AI pilot. Nothing changed in how the work gets done.",
+  "Critical know-how sits with a few long-serving people.",
+];
+
+// The real alternatives a buyer weighs, and the honest trade-off of each.
+export const alternatives = [
+  { name: "Wait", gives: "No cost today.", misses: "Competitors take the hours and the margin you are leaving on the table." },
+  { name: "Hire an AI team", gives: "Your own people, in time.", misses: "Months to hire, and more to learn your business, before the first thing ships." },
+  { name: "A large consulting firm", gives: "A thorough strategy.", misses: "The plan often stops at the slides, and the price assumes a large enterprise." },
+  { name: "An IT services company", gives: "Software to a specification.", misses: "Someone still has to work out what the specification should be." },
+  { name: "Intersect", gives: "Engineers in the room who redesign the work and ship the system, at a fixed price.", misses: "We take on a few clients at a time, and we will tell you when not to build." },
+];
+
+// Who comes on site.
+export const roles_onsite = [
+  { name: "Engagement lead", body: "Owns the outcome and the number we agreed. Usually Ajay." },
+  { name: "Forward deployed engineer", body: "Sits with your team, maps the work and builds the system." },
+  { name: "Your process owner", body: "The person whose problem it is. Approves the rules and the go-live." },
 ];

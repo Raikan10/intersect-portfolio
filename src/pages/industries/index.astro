@@ -1,0 +1,40 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { site, industryPages } from "../../data/site";
+import { breadcrumbs } from "../../lib/schema";
+import { getWork } from "../../lib/markdown";
+
+const work = await getWork();
+const description = "AI transformation by industry: manufacturers, distributors, retail chains, hospitals and clinics. The problems we fix first, the systems we build on, and the results.";
+---
+<BaseLayout title="Industries" description={description} markdown="/industries.md" schema={[
+  { "@type": "CollectionPage", "@id": `${site.url}/industries/#page`, url: `${site.url}/industries/`, name: `Industries | ${site.name}`, hasPart: industryPages.map((i) => ({ "@id": `${site.url}/industries/${i.id}/#service` })) },
+  breadcrumbs([{ name: "Home", path: "/" }, { name: "Industries", path: "/industries/" }]),
+]}>
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <span class="crumbs"><a href="/">Home</a><i class="ix-slash"></i>Industries</span>
+        <h1>Where an industry meets a function.</h1>
+        <p class="intro">The work changes from a factory to a store chain to a hospital. The method does not: find the process worth fixing, build on the systems already there, and measure the result.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <div class="inds inds--big">
+          {industryPages.map((i) => {
+            const n = work.filter((w) => w.data.industry === i.id).length;
+            return (
+              <a class="ind" href={`/industries/${i.id}/`}>
+                <strong>{i.title}</strong>
+                <span>{i.intro.split(". ")[0]}.</span>
+                <em class="label">{n} case {n === 1 ? "study" : "studies"}</em>
+                <i>→</i>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

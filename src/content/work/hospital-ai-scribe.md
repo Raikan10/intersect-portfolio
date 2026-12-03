@@ -12,7 +12,7 @@ published: 2026-12-02
 services: ["ai-readiness-assessment", "ai-automation"]
 principles: ["messy-processes", "when-not-to-build"]
 status: "In progress"
-order: 7
+order: 10
 metrics:
   - value: "0"
     label: "devices in consultation rooms at the start"
@@ -21,6 +21,7 @@ metrics:
   - value: "4 levels"
     label: "summary, doctor's format, prescription, orders"
 tags: ["healthcare", "speech to text", "Tamil", "on-premise", "clinical notes"]
+systems: ["Tablet and microphone recorder", "Transcription on the hospital's own server"]
 ---
 
 ## The challenge

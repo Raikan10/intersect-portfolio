@@ -1,0 +1,119 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site, services, principles, industryPages, process, rules, faqs, gate, roles_onsite } from "../data/site";
+import { breadcrumbs, faqPage } from "../lib/schema";
+
+const description = "How Intersect runs an AI transformation: diagnose how the work moves, build the AI on the systems you already run, and stay until your team adopts it. Fixed scope, agreed price, the first diagnostic free.";
+const serviceNodes = services.map((s) => ({
+  "@type": "Service",
+  "@id": `${site.url}/approach/#${s.id}`,
+  name: s.name,
+  description: `${s.short} ${s.summary} ${s.outputs.join(". ")}.`,
+  provider: { "@id": `${site.url}/#organization` },
+  areaServed: site.areaServed.map((name) => ({ "@type": "Place", name })),
+  serviceType: "AI transformation",
+}));
+const pageFaqs = faqs.filter((f) => /cost|replace|different|forward deployed|data|ChatGPT|owns|time does/i.test(f.q));
+---
+<BaseLayout title="Approach: diagnose, build, adopt" description={description} markdown="/approach.md" schema={[
+  ...serviceNodes,
+  faqPage(`${site.url}/approach/#faq`, pageFaqs),
+  breadcrumbs([{ name: "Home", path: "/" }, { name: "Approach", path: "/approach/" }]),
+]}>
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <span class="crumbs"><a href="/">Home</a><i class="ix-slash"></i>Approach</span>
+        <h1>Diagnose. Build. Adopt.</h1>
+        <p class="intro">No six-month strategy phase and no slide deck that stops at the recommendation. We find the one process worth fixing, build the AI that runs it on the systems you already have, and stay until your team uses it without us.</p>
+      </div>
+    </section>
+
+    <section class="section" id="engagement">
+      <div class="wrap">
+        <div class="sec-head"><span class="label">How an engagement runs</span><div><h2>Three stages, in this order.</h2><p>Each stage has a defined output and a price agreed before it starts. Nobody has to buy the next one.</p></div></div>
+        <ol class="stages">
+          {process.map((p, i) => (
+            <li class="stage" id={p.id}>
+              <span class="label label--blue">0{i + 1}</span>
+              <h3>{p.name}</h3>
+              <span class="stage__time">{p.duration}</span>
+              <p>{p.body}</p>
+              <p class="stage__get"><span class="label">What you get</span>{p.youGet}</p>
+            </li>
+          ))}
+        </ol>
+        <p class="gate"><span class="label label--blue">Go / no-go</span>{gate}</p>
+        <h3 class="alts__h">Who comes on site</h3>
+        <ol class="pillars pillars--sm">{roles_onsite.map((r, i) => <li><span class="label label--blue">0{i + 1}</span><h3>{r.name}</h3><p>{r.body}</p></li>)}</ol>
+      </div>
+    </section>
+
+    <section class="section section--night on-dark" id="rules">
+      <div class="wrap">
+        <div class="sec-head"><span class="label">How we work</span><div><h2>The rules we hold ourselves to.</h2><p><a class="link link--light" href="/thesis/">Why we work this way →</a></p></div></div>
+        <ul class="rules">{rules.map((r) => <li>{r}</li>)}</ul>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="wrap">
+        <div class="sec-head"><span class="label">What you can buy</span><div><h2>Four ways to work with us.</h2><p>Most clients start with the free diagnostic.</p></div></div>
+        <div class="list">
+          {services.map((s) => (
+            <article class="list__item" id={s.id}>
+              <span class="label label--blue">{s.duration}</span>
+              <div>
+                <h3>{s.name}</h3>
+                <p>{s.short} {s.summary}</p>
+                <ul>{s.outputs.map((o) => <li>{o}</li>)}</ul>
+              </div>
+              <div class="meta"><span class="tag">{s.price}</span></div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--mist" id="principles">
+      <div class="wrap">
+        <div class="sec-head"><span class="label">Principles</span><div><h2>Why we work this way.</h2></div></div>
+        <div class="list">
+          {principles.map((p, i) => (
+            <article class="list__item" id={p.id}>
+              <span class="label label--blue">0{i + 1}</span>
+              <div><h3>{p.title}</h3><p>{p.body}</p></div>
+              <span></span>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="industries">
+      <div class="wrap">
+        <div class="sec-head"><span class="label">Industries</span><div><h2>Where we have done this before.</h2></div></div>
+        <div class="inds">
+          {industryPages.map((i) => (
+            <a class="ind" href={`/industries/${i.id}/`}><strong>{i.title}</strong><span>{i.problems[0]}</span><i>→</i></a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="wrap">
+        <div class="sec-head"><span class="label">Questions</span><div><h2>Before you hire us.</h2></div></div>
+        <div class="faq">{pageFaqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+      </div>
+    </section>
+
+    <section class="close on-dark">
+      <div class="wrap">
+        <h2>Start with one problem.</h2>
+        <p>Tell us the task that costs your team the most hours. The first diagnostic has no fee, and you keep the plan whether or not you hire us.</p>
+        <div class="actions"><a class="btn btn--white ix-notch" href="/contact/">Book a diagnostic</a><a class="btn btn--ghost" href="/work/">See the work</a></div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
