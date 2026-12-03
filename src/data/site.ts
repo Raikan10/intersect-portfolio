@@ -5,9 +5,9 @@
 export const site = {
   name: "Intersect",
   url: "https://buildintersect.com",
-  tagline: "We sit with the people who do the work, fix how it moves, and ship AI on the systems they already run.",
+  tagline: "We redesign how work gets done, then build the AI that runs it.",
   description:
-    "Intersect is an AI transformation firm. Our engineers sit with the teams doing the work across sales, operations, finance and customer service, redesign how that work moves, and ship AI on the software they already use, measured in rupees. Our work spans large enterprises and founder-led companies, in India first.",
+    "Intersect is an AI transformation firm. We work with leadership teams to redesign how work moves across sales, operations, finance and customer service, then build the AI systems that run it on the software they already use. Our work spans large enterprises and founder-led companies, in India first.",
   location: {
     city: "Coimbatore",
     region: "Tamil Nadu",
