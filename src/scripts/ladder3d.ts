@@ -14,9 +14,9 @@ type Level = { name: string };
 const COLORS = ["#dfe3ec", "#c9d1ff", "#8e9fff", "#2347ff", "#050a1f"];
 const INK = ["#0b0f19", "#0b0f19", "#0b0f19", "#ffffff", "#ffffff"];
 const COBALT = new THREE.Color("#2347ff");
-const W = 1.55, D = 1.55, GAP = 0.42;
+const W = 1.7, D = 1.5, GAP = 0.34;
 const HEIGHTS = [1.25, 2.0, 2.75, 3.5, 4.25];
-const HUB = { z: 4.9, size: 1.9, h: 0.34 };
+const HUB = { z: 5.2, size: 2.2, h: 0.32 };
 
 const ease = (t: number) => 1 - Math.pow(1 - Math.min(Math.max(t, 0), 1), 3);
 
@@ -26,7 +26,7 @@ function labelTexture(num: string, name: string, ink: string) {
   const g = c.getContext("2d")!;
   g.fillStyle = ink;
   g.globalAlpha = 0.7;
-  g.font = '500 44px "Geist Mono", ui-monospace, monospace';
+  g.font = '500 54px "Geist Mono", ui-monospace, monospace';
   g.fillText(num, 52, 92);
   g.globalAlpha = 1;
   let size = 104;
@@ -51,7 +51,7 @@ function hubMark() {
   }
   const box = new THREE.Box3().setFromObject(group);
   const size = box.getSize(new THREE.Vector3());
-  const s = 1.12 / Math.max(size.x, size.y);
+  const s = 1.45 / Math.max(size.x, size.y);
   const centre = box.getCenter(new THREE.Vector3());
   group.children.forEach((m) => (m as THREE.Mesh).geometry.translate(-centre.x, -centre.y, 0));
   // SVG y points down; flip it, then lay the mark flat on the tile.
@@ -87,7 +87,7 @@ export async function mountLadder(figure: HTMLElement, levels: Level[]) {
 
   scene.add(new THREE.HemisphereLight("#ffffff", "#c8cfe0", 2.1));
   const sun = new THREE.DirectionalLight("#ffffff", 2.2);
-  sun.position.set(-5, 11, 8);
+  sun.position.set(-3, 12, 7);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
   sun.shadow.radius = 6;
@@ -97,7 +97,7 @@ export async function mountLadder(figure: HTMLElement, levels: Level[]) {
   rim.position.set(8, 4, -6);
   scene.add(rim);
 
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.09 }));
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.07 }));
   floor.rotation.x = -Math.PI / 2;
   floor.receiveShadow = true;
   world.add(floor);
@@ -133,8 +133,8 @@ export async function mountLadder(figure: HTMLElement, levels: Level[]) {
   // Wires: out of each block's front, along the floor, into the back of the hub.
   const y = 0.012;
   const back = HUB.z - HUB.size / 2;
-  const turns = [2.15, 2.95, 0, 2.95, 2.15];
-  const entries = [-0.62, -0.31, 0, 0.31, 0.62];
+  const turns = [3.25, 2.35, 0, 2.35, 3.25];
+  const entries = [-0.72, -0.36, 0, 0.36, 0.72];
   const nodeGeo = new THREE.CircleGeometry(0.085, 40);
   const ringGeo = new THREE.RingGeometry(0.13, 0.155, 48);
   const dotMat = new THREE.MeshBasicMaterial({ color: COBALT });
@@ -170,8 +170,8 @@ export async function mountLadder(figure: HTMLElement, levels: Level[]) {
 
   // Camera: a fixed three-quarter view, framed to whatever box the stage gives us.
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 100);
-  const target = new THREE.Vector3(0, 1.5, 1.7);
-  camera.position.copy(target).add(new THREE.Vector3(7.5, 8.2, 13));
+  const target = new THREE.Vector3(0, 1.4, 2.2);
+  camera.position.copy(target).add(new THREE.Vector3(3.6, 9.2, 13.5));
   camera.lookAt(target);
   camera.updateMatrixWorld();
   const bounds = new THREE.Box3(new THREE.Vector3(-total / 2 - 0.1, 0, -D / 2), new THREE.Vector3(total / 2 + 0.1, HEIGHTS[4] + 0.1, HUB.z + HUB.size / 2));
@@ -186,7 +186,7 @@ export async function mountLadder(figure: HTMLElement, levels: Level[]) {
       const p = new THREE.Vector3(k & 1 ? bounds.max.x : bounds.min.x, k & 2 ? bounds.max.y : bounds.min.y, k & 4 ? bounds.max.z : bounds.min.z).applyMatrix4(inv);
       minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x); minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y);
     }
-    const pad = 1.08;
+    const pad = 1.03;
     let bw = (maxX - minX) * pad, bh = (maxY - minY) * pad;
     if (bw / bh > w / h) bh = bw * (h / w); else bw = bh * (w / h);
     const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
