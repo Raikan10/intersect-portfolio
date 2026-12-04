@@ -51,6 +51,7 @@ const here = Astro.url.pathname;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {import.meta.env.PUBLIC_WEBMCP_ORIGIN_TRIAL && <meta http-equiv="origin-trial" content={import.meta.env.PUBLIC_WEBMCP_ORIGIN_TRIAL} />}
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="author" content="Ajay Rajnikanth" />
@@ -118,6 +119,15 @@ const here = Astro.url.pathname;
         new IntersectionObserver(([e]) => nav.classList.toggle("nav--dark", e.isIntersecting), {
           rootMargin: `-${nav.offsetHeight}px 0px 0px 0px`,
         }).observe(hero);
+      }
+      // WebMCP tools for in-browser AI assistants. Loaded only where the browser
+      // supports it (or with ?webmcp, to test the tools from the console).
+      const debug = new URLSearchParams(location.search).has("webmcp");
+      if ("modelContext" in document || "modelContext" in navigator || debug) {
+        import("../scripts/webmcp").then(async (m) => {
+          await m.registerTools();
+          if (debug) (window as any).intersectWebMCP = m.tools;
+        });
       }
     </script>
   </body>

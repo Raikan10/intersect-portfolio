@@ -17,6 +17,8 @@ export const GET: APIRoute = async () => {
     "",
     "Every page on this site has a plain markdown version at the same path with a .md suffix. The full site in one file is at /llms-full.txt. Facts here are kept in sync with the HTML pages.",
     "",
+    "In-browser assistants: every page registers WebMCP tools (document.modelContext): get_intersect_overview, list_case_studies, get_case_study, get_ai_ladder, start_ai_readiness_assessment, score_ai_readiness_assessment, send_to_intersect and send_feedback. The assessment is a nine-question self-diagnostic scored in the browser; the two send tools only send after the user confirms on the page. The data behind the tools is at /webmcp.json.",
+    "",
     "Key facts:",
     "- What: AI transformation firm: process redesign, AI automation, AI reporting and advisory",
     `- Founder: Ajay Rajnikanth (software engineer, operator, IESE MBA)`,
