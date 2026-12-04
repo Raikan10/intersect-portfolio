@@ -501,7 +501,7 @@ a.ba__row:hover::after { transform: translateX(4px); }
 .ladder__bar strong { font-weight: 400; font-size: clamp(15px, 1.3vw, 18px); }
 .ladder__col--1 .ladder__bar { height: clamp(120px, 14vw, 190px); } .ladder__col--2 .ladder__bar { height: clamp(150px, 18vw, 240px); } .ladder__col--3 .ladder__bar { height: clamp(180px, 22vw, 290px); } .ladder__col--4 .ladder__bar { height: clamp(210px, 26vw, 340px); } .ladder__col--5 .ladder__bar { height: clamp(240px, 30vw, 390px); }
 .ladder__what { font-size: 14px; line-height: 1.45; color: var(--slate); }
-.ladder__cap { margin-top: 30px; font-family: var(--mono); font-size: clamp(14px, 1.6vw, 20px); letter-spacing: 0.08em; text-transform: uppercase; color: var(--cobalt); text-align: center; }
+.ladder__cap { margin-top: 40px; font-family: var(--sans); font-weight: 300; font-size: clamp(26px, 3vw, 40px); line-height: 1.05; letter-spacing: -0.045em; color: var(--ink); text-align: center; text-wrap: balance; }
 .ladder__note { margin-top: 14px; max-width: 70ch; text-align: center; color: var(--slate); font-size: 14px; }
 /* 3D mode: the scene, with the list as its legend */
 .ladder.is-3d .ladder__stage { display: block; width: 100%; aspect-ratio: 2.15 / 1; max-height: 640px; margin-bottom: 18px; touch-action: pan-y; }
