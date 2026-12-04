@@ -78,13 +78,16 @@ export function scoreAssessment(answers: Answers) {
   if (missing.length) return { ok: false as const, error: `Answer every question with "a", "b" or "c". Missing or invalid: ${missing.join(", ")}.` };
   const score = (id: string) => pts[answers[id] as keyof typeof pts];
 
-  // Level = how many rungs, from the bottom, are fully in place.
+  // Level = how many rungs, from the bottom, are in place. Report counts once
+  // a regular MIS exists, even by hand (that is what level 2 means on the
+  // ladder); every other rung needs the "c" answer.
   const rungs = questions.filter((q) => q.part === "ladder");
+  const need = (i: number) => (i === 1 ? 1 : 2);
   let level = 0;
-  while (level < rungs.length && score(rungs[level].id) === 2) level++;
+  while (level < rungs.length && score(rungs[level].id) >= need(level)) level++;
   const next = level < 5 ? ladder[level] : null;
-  const movingInto = next && score(rungs[level].id) === 1;
-  const skipped = rungs.slice(level + 1).filter((q) => score(q.id) > 0).map((q) => q.topic);
+  const movingInto = next && score(rungs[level].id) === need(level) - 1 && score(rungs[level].id) > 0;
+  const skipped = rungs.slice(level + 1).filter((q, k) => score(q.id) >= need(level + 1 + k)).map((q) => q.topic);
 
   const readinessQs = questions.filter((q) => q.part === "readiness");
   const readiness = readinessQs.reduce((s, q) => s + score(q.id), 0);
