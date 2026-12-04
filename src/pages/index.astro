@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Slats from "../components/Slats.astro";
 import MatterField from "../components/MatterField.astro";
+import AiLadder from "../components/AiLadder.astro";
 import { site, proof, heroPhrases, thesis, pillars, featured as featuredIds, process, gate, beforeAfter, qualifier, alternatives, industries, industryPages, functions, faqs, founder } from "../data/site";
 import { faqPage } from "../lib/schema";
 import { getWork, getInsights } from "../lib/markdown";
@@ -51,6 +52,16 @@ const rows = industries.map((ind) => ({
             <li><span class="label label--blue">0{i + 1}</span><h3>{p.name}</h3><p>{p.body}</p></li>
           ))}
         </ol>
+      </div>
+    </section>
+
+    <section class="section" id="ladder-sec" aria-labelledby="ladder-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="label">The road to AI-native</span>
+          <div><h2 id="ladder-h">Where is your company today?</h2><p>Every company sits somewhere on this ladder. Most we meet are reporting by hand or reading live dashboards. The next level is where the routine work starts to run itself, and people handle only the exceptions.</p></div>
+        </div>
+        <AiLadder />
       </div>
     </section>
 

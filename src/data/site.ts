@@ -530,3 +530,13 @@ export const roles_onsite = [
   { name: "Forward deployed engineer", body: "Sits with your team, maps the work and builds the system." },
   { name: "Your process owner", body: "The person whose problem it is. Approves the rules and the go-live." },
 ];
+
+// The AI-native maturity ladder (from the Salzer deck, in the spirit of MIT CISR's
+// enterprise AI stages). A company climbs one level at a time; we work at every level.
+export const ladder = [
+  { name: "Record", what: "Orders, invoices and calls are captured in a system: Tally, the ERP, a CRM.", us: "Connect the systems" },
+  { name: "Report", what: "Numbers are compiled by hand into a monthly MIS in Excel.", us: "Automate the MIS" },
+  { name: "See", what: "Live dashboards. People read the numbers, then act.", us: "Live data, on your phone" },
+  { name: "Act", what: "Agents chase, check, approve and re-price on their own. People handle the exceptions.", us: "Agents with written rules" },
+  { name: "Anticipate", what: "Agents plan buying, dispatch and staffing ahead of demand.", us: "Forecast and plan ahead" },
+];

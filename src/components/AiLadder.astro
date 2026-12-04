@@ -1,0 +1,46 @@
+---
+// The AI-native ladder: five stepped bars, each joined by a dashed line to the
+// Intersect mark. Bars rise into place when the section scrolls into view.
+import Mark from "./Mark.astro";
+import { ladder } from "../data/site";
+---
+<figure class="ladder" id="ladder" aria-labelledby="ladder-cap">
+  <ol class="ladder__bars">
+    {ladder.map((l, i) => (
+      <li class={`ladder__col ladder__col--${i + 1}`}>
+        <div class="ladder__bar">
+          <span class="ladder__num">0{i + 1}</span>
+          <strong>{l.name}</strong>
+        </div>
+        <p class="ladder__what">{l.what}</p>
+      </li>
+    ))}
+  </ol>
+  <svg class="ladder__wires" viewBox="0 0 1000 110" preserveAspectRatio="none" aria-hidden="true">
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 5" vector-effect="non-scaling-stroke">
+      <path vector-effect="non-scaling-stroke" d="M100 0 V58 H470 V110" />
+      <path vector-effect="non-scaling-stroke" d="M300 0 V34 H485 V110" />
+      <path vector-effect="non-scaling-stroke" d="M500 0 V110" />
+      <path vector-effect="non-scaling-stroke" d="M700 0 V34 H515 V110" />
+      <path vector-effect="non-scaling-stroke" d="M900 0 V58 H530 V110" />
+    </g>
+    <g fill="currentColor">
+      <circle cx="100" cy="3" r="3" /><circle cx="300" cy="3" r="3" /><circle cx="500" cy="3" r="3" /><circle cx="700" cy="3" r="3" /><circle cx="900" cy="3" r="3" />
+    </g>
+  </svg>
+  <div class="ladder__hub"><Mark /></div>
+  <figcaption id="ladder-cap" class="ladder__cap">One partner at every level.</figcaption>
+  <p class="ladder__note">Most companies we meet are at level 2 or 3. Level 4 is where AI starts taking routine work off people's hands. The ladder follows the spirit of MIT CISR's enterprise AI maturity stages, where firms in the later stages showed financial performance well above their industry average.</p>
+</figure>
+
+<script>
+  // Bars rise when the ladder scrolls into view. Without JavaScript, or with
+  // reduced motion, they simply show at full height.
+  const fig = document.getElementById("ladder");
+  if (fig && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    fig.classList.add("is-armed");
+    new IntersectionObserver((entries, io) => {
+      if (entries.some((e) => e.isIntersecting)) { fig.classList.add("is-in"); io.disconnect(); }
+    }, { threshold: 0.25 }).observe(fig);
+  }
+</script>
