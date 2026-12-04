@@ -26,13 +26,13 @@ function labelTexture(num: string, name: string, ink: string) {
   const g = c.getContext("2d")!;
   g.fillStyle = ink;
   g.globalAlpha = 0.7;
-  g.font = '500 54px "Geist Mono", ui-monospace, monospace';
-  g.fillText(num, 52, 92);
+  g.font = '500 64px "Geist Mono", ui-monospace, monospace';
+  g.fillText(num, 50, 100);
   g.globalAlpha = 1;
   let size = 104;
   g.font = `300 ${size}px "Inter Tight", sans-serif`;
   while (g.measureText(name).width > 560 && size > 60) { size -= 4; g.font = `300 ${size}px "Inter Tight", sans-serif`; }
-  g.fillText(name, 46, 92 + size + 18);
+  g.fillText(name, 44, 100 + size + 16);
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = 8;
@@ -87,7 +87,7 @@ export async function mountLadder(figure: HTMLElement, levels: Level[]) {
 
   scene.add(new THREE.HemisphereLight("#ffffff", "#c8cfe0", 2.1));
   const sun = new THREE.DirectionalLight("#ffffff", 2.2);
-  sun.position.set(-3, 12, 7);
+  sun.position.set(-1.5, 14, 5);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
   sun.shadow.radius = 6;
@@ -135,9 +135,9 @@ export async function mountLadder(figure: HTMLElement, levels: Level[]) {
   const back = HUB.z - HUB.size / 2;
   const turns = [3.25, 2.35, 0, 2.35, 3.25];
   const entries = [-0.72, -0.36, 0, 0.36, 0.72];
-  const nodeGeo = new THREE.CircleGeometry(0.085, 40);
+  const nodeGeo = new THREE.SphereGeometry(0.1, 28, 20);
   const ringGeo = new THREE.RingGeometry(0.13, 0.155, 48);
-  const dotMat = new THREE.MeshBasicMaterial({ color: COBALT });
+  const dotMat = new THREE.MeshStandardMaterial({ color: COBALT, roughness: 0.3, emissive: COBALT, emissiveIntensity: 0.35 });
   const wires = xs.map((x, i) => {
     const z0 = D / 2 + 0.22;
     const pts = i === 2
@@ -154,9 +154,9 @@ export async function mountLadder(figure: HTMLElement, levels: Level[]) {
       path.add(new THREE.LineCurve3(new THREE.Vector3(pts[k], y, pts[k + 2]), new THREE.Vector3(pts[k + 3], y, pts[k + 5])));
     }
     for (const [px, pz] of [[pts[0], pts[2]], [pts[pts.length - 3], pts[pts.length - 1]]]) {
-      const n = new THREE.Mesh(nodeGeo, dotMat.clone());
-      n.rotation.x = -Math.PI / 2;
-      n.position.set(px, y + 0.002, pz);
+      const n = new THREE.Mesh(nodeGeo, dotMat);
+      n.position.set(px, 0.1, pz);
+      n.castShadow = true;
       world.add(n);
     }
     const ring = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: COBALT, transparent: true, opacity: 0 }));
@@ -171,7 +171,7 @@ export async function mountLadder(figure: HTMLElement, levels: Level[]) {
   // Camera: a fixed three-quarter view, framed to whatever box the stage gives us.
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 100);
   const target = new THREE.Vector3(0, 1.4, 2.2);
-  camera.position.copy(target).add(new THREE.Vector3(3.6, 9.2, 13.5));
+  camera.position.copy(target).add(new THREE.Vector3(2.2, 9.4, 13.8));
   camera.lookAt(target);
   camera.updateMatrixWorld();
   const bounds = new THREE.Box3(new THREE.Vector3(-total / 2 - 0.1, 0, -D / 2), new THREE.Vector3(total / 2 + 0.1, HEIGHTS[4] + 0.1, HUB.z + HUB.size / 2));

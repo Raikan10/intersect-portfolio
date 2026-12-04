@@ -504,7 +504,7 @@ a.ba__row:hover::after { transform: translateX(4px); }
 .ladder__cap { margin-top: 30px; font-family: var(--mono); font-size: clamp(14px, 1.6vw, 20px); letter-spacing: 0.08em; text-transform: uppercase; color: var(--cobalt); text-align: center; }
 .ladder__note { margin-top: 14px; max-width: 70ch; text-align: center; color: var(--slate); font-size: 14px; }
 /* 3D mode: the scene, with the list as its legend */
-.ladder.is-3d .ladder__stage { display: block; width: 100%; aspect-ratio: 2 / 1; max-height: 640px; margin-bottom: 18px; touch-action: pan-y; }
+.ladder.is-3d .ladder__stage { display: block; width: 100%; aspect-ratio: 2.15 / 1; max-height: 640px; margin-bottom: 18px; touch-action: pan-y; }
 .ladder__stage canvas { width: 100%; height: 100%; }
 .ladder.is-3d .ladder__bars { align-items: start; }
 .ladder.is-3d .ladder__col { gap: 8px; padding-top: 14px; border-top: 3px solid var(--c); transition: border-color 0.25s var(--ix-ease); cursor: default; }
