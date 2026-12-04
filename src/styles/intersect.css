@@ -490,42 +490,35 @@ a.ba__row:hover::after { transform: translateX(4px); }
 .filters button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
 .case[hidden] { display: none; }
 
-/* AI-native ladder */
+/* AI-native ladder: CSS bars are the no-WebGL fallback; .is-3d swaps in the scene */
 .ladder { margin: 0; display: grid; justify-items: center; color: var(--cobalt); }
+.ladder__stage { display: none; }
 .ladder__bars { list-style: none; padding: 0; margin: 0; width: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(8px, 1.6vw, 20px); align-items: end; }
-.ladder__col { display: grid; gap: 14px; align-content: end; }
-.ladder__bar { position: relative; display: grid; align-content: start; gap: 6px; padding: 18px 16px; border-radius: 10px; transform-origin: bottom; transition: transform 0.9s var(--ix-ease), opacity 0.6s var(--ix-ease);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -10px 18px rgba(5, 10, 31, 0.06), 0 18px 28px -18px rgba(5, 10, 31, 0.45); }
-.ladder__bar::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), transparent 38%); pointer-events: none; }
+.ladder__col { --c: #dfe3ec; --on: var(--ink); display: grid; gap: 14px; align-content: end; outline-offset: 6px; }
+.ladder__col--2 { --c: #c9d1ff; } .ladder__col--3 { --c: #8e9fff; } .ladder__col--4 { --c: var(--cobalt); --on: #fff; } .ladder__col--5 { --c: var(--night); --on: #fff; }
+.ladder__bar { display: grid; align-content: start; gap: 6px; padding: 18px 16px; border-radius: 10px; background: var(--c); color: var(--on); }
 .ladder__num { font-family: var(--mono); font-size: 13px; font-weight: 500; }
-.ladder__bar strong { font-family: var(--mono); font-weight: 400; font-size: clamp(13px, 1.2vw, 16px); }
-.ladder__col--1 .ladder__bar { height: clamp(120px, 14vw, 190px); background: #dfe3ec; color: var(--ink); }
-.ladder__col--2 .ladder__bar { height: clamp(150px, 18vw, 240px); background: #c9d1ff; color: var(--ink); }
-.ladder__col--3 .ladder__bar { height: clamp(180px, 22vw, 290px); background: #8e9fff; color: var(--ink); }
-.ladder__col--4 .ladder__bar { height: clamp(210px, 26vw, 340px); background: var(--cobalt); color: #fff; }
-.ladder__col--5 .ladder__bar { height: clamp(240px, 30vw, 390px); background: var(--night); color: #fff; }
-.ladder__what { font-size: 14px; line-height: 1.45; color: var(--slate); min-height: 4.4em; }
-.ladder__wires { width: 100%; height: 90px; margin-top: 6px; display: block; }
-.ladder__wires path { animation: ladder-dash 1.6s linear infinite; }
-@keyframes ladder-dash { to { stroke-dashoffset: -20; } }
-.ladder__hub { width: 84px; height: 84px; margin-top: -2px; border-radius: 18px; background: var(--paper); display: grid; place-items: center; color: var(--cobalt);
-  box-shadow: 0 0 0 1px var(--rule), inset 0 -6px 12px rgba(5, 10, 31, 0.05), 0 16px 30px -14px rgba(5, 10, 31, 0.45); }
-.ladder__hub svg { width: 40px; height: 40px; }
-.ladder__cap { margin-top: 22px; font-family: var(--mono); font-size: clamp(14px, 1.6vw, 20px); letter-spacing: 0.08em; text-transform: uppercase; color: var(--cobalt); text-align: center; }
-.ladder__note { margin-top: 18px; max-width: 70ch; text-align: center; color: var(--slate); font-size: 14px; }
-/* rise into place */
-.ladder.is-armed:not(.is-in) .ladder__bar { transform: scaleY(0.08); opacity: 0.3; }
-.ladder__col--2 .ladder__bar { transition-delay: 0.08s; }
-.ladder__col--3 .ladder__bar { transition-delay: 0.16s; }
-.ladder__col--4 .ladder__bar { transition-delay: 0.24s; }
-.ladder__col--5 .ladder__bar { transition-delay: 0.32s; }
+.ladder__bar strong { font-weight: 400; font-size: clamp(15px, 1.3vw, 18px); }
+.ladder__col--1 .ladder__bar { height: clamp(120px, 14vw, 190px); } .ladder__col--2 .ladder__bar { height: clamp(150px, 18vw, 240px); } .ladder__col--3 .ladder__bar { height: clamp(180px, 22vw, 290px); } .ladder__col--4 .ladder__bar { height: clamp(210px, 26vw, 340px); } .ladder__col--5 .ladder__bar { height: clamp(240px, 30vw, 390px); }
+.ladder__what { font-size: 14px; line-height: 1.45; color: var(--slate); }
+.ladder__cap { margin-top: 30px; font-family: var(--mono); font-size: clamp(14px, 1.6vw, 20px); letter-spacing: 0.08em; text-transform: uppercase; color: var(--cobalt); text-align: center; }
+.ladder__note { margin-top: 14px; max-width: 70ch; text-align: center; color: var(--slate); font-size: 14px; }
+/* 3D mode: the scene, with the list as its legend */
+.ladder.is-3d .ladder__stage { display: block; width: 100%; aspect-ratio: 2 / 1; max-height: 640px; margin-bottom: 18px; touch-action: pan-y; }
+.ladder__stage canvas { width: 100%; height: 100%; }
+.ladder.is-3d .ladder__bars { align-items: start; }
+.ladder.is-3d .ladder__col { gap: 8px; padding-top: 14px; border-top: 3px solid var(--c); transition: border-color 0.25s var(--ix-ease); cursor: default; }
+.ladder.is-3d .ladder__bar { height: auto; padding: 0; background: none; color: var(--ink); grid-auto-flow: column; justify-content: start; align-items: baseline; gap: 10px; }
+.ladder.is-3d .ladder__num { color: var(--slate); }
+.ladder.is-3d .ladder__col.is-active { border-top-color: var(--cobalt); }
+.ladder.is-3d .ladder__col.is-active strong { color: var(--cobalt); }
+.ladder.is-3d .ladder__col.is-active .ladder__what { color: var(--ink); }
 @media (max-width: 760px) {
-  .ladder__bars { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .ladder__col { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-  .ladder__bar { height: auto !important; padding: 14px 16px; grid-auto-flow: column; justify-content: start; gap: 12px; transform-origin: left; }
+  .ladder__bars, .ladder.is-3d .ladder__bars { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .ladder__bar { height: auto !important; padding: 14px 16px; grid-auto-flow: column; justify-content: start; gap: 12px; }
   .ladder__col--1 .ladder__bar { width: 52%; } .ladder__col--2 .ladder__bar { width: 64%; } .ladder__col--3 .ladder__bar { width: 76%; } .ladder__col--4 .ladder__bar { width: 88%; } .ladder__col--5 .ladder__bar { width: 100%; }
-  .ladder.is-armed:not(.is-in) .ladder__bar { transform: scaleX(0.1); }
-  .ladder__what { min-height: 0; padding-bottom: 8px; }
-  .ladder__wires { display: none; }
-  .ladder__hub { margin-top: 16px; }
+  .ladder__col { gap: 6px; }
+  .ladder.is-3d .ladder__stage { aspect-ratio: 5 / 4; }
+  .ladder.is-3d .ladder__bar { width: auto; padding: 0; }
+  .ladder.is-3d .ladder__col { padding-top: 10px; }
 }
