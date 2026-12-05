@@ -2,6 +2,8 @@
 .env
 .env.*
 !.env.example
+# Public values only (origin trial token)
+!.env.production
 
 # macOS
 .DS_Store
