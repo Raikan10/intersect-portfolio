@@ -121,6 +121,13 @@ async function readCapped(request: Request): Promise<string | null> {
   return new TextDecoder().decode(all);
 }
 
+// Where the visitor came from (src/scripts/attribution.ts): first and latest
+// referrer, landing page, utm tags and pages viewed. Kept only if it parses.
+function parseAttribution(v: unknown) {
+  if (typeof v !== "string" || !v || v.length > 2000) return undefined;
+  try { const o = JSON.parse(v); return o && typeof o === "object" ? o : undefined; } catch { return undefined; }
+}
+
 export const onRequestPost = async ({ request, env }: Ctx) => {
   const type = request.headers.get("Content-Type") ?? "";
   const isForm = type.includes("application/x-www-form-urlencoded");
@@ -182,6 +189,7 @@ export const onRequestPost = async ({ request, env }: Ctx) => {
       country: request.headers.get("CF-IPCountry") ?? undefined,
       user_agent: (request.headers.get("User-Agent") ?? "").slice(0, 200),
       referer: (request.headers.get("Referer") ?? "").slice(0, 300),
+      attribution: parseAttribution(raw.attribution),
     },
   };
 

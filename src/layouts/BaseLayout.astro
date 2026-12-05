@@ -120,6 +120,8 @@ const here = Astro.url.pathname;
           rootMargin: `-${nav.offsetHeight}px 0px 0px 0px`,
         }).observe(hero);
       }
+      // Where this visitor came from; sent only with an enquiry they submit.
+      import("../scripts/attribution").then((m) => m.track());
       // WebMCP tools for in-browser AI assistants. Loaded only where the browser
       // supports it (or with ?webmcp, to test the tools from the console).
       const debug = new URLSearchParams(location.search).has("webmcp");

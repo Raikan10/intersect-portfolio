@@ -4,6 +4,7 @@
 // readiness self-assessment for its user. The two tools that send anything to
 // Intersect always show the visitor exactly what will be sent and wait for a
 // click on the page; an assistant cannot send on its own.
+import { attribution } from "./attribution";
 import { assessmentIntro, questions, scoreAssessment } from "../data/assessment";
 
 type Json = Record<string, unknown>;
@@ -155,7 +156,7 @@ export const tools: Tool[] = [
       if (!ok) return { sent: false, reason: "The user chose not to send it. Nothing was shared." };
       const res = await post("/api/enquiry", {
         need, name: f("name"), email: f("email"), phone: f("phone"), company: f("company"), role: f("role"), team_size: f("team_size"), systems: f("systems"),
-        source: "WebMCP on buildintersect.com", submitted_by: "agent", agent: "WebMCP", user_consent: true, consent: "Confirmed by the user in an on-page dialog",
+        source: "WebMCP on buildintersect.com", submitted_by: "agent", agent: "WebMCP", user_consent: true, consent: "Confirmed by the user in an on-page dialog", attribution: attribution(),
       });
       return res.ok ? { sent: true, message: "Sent. Intersect usually replies within one working day.", id: res.id } : { sent: false, error: res.error };
     },

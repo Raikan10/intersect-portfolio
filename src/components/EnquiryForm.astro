@@ -6,6 +6,7 @@ import "../styles/components/Form.css";
 
 <form class="enquiry-form" method="post" action="/api/enquiry">
   <input type="hidden" name="submitted_by" value="human" />
+  <input type="hidden" name="attribution" value="" />
   <div class="form-trap" aria-hidden="true">
     <label>Leave this empty <input type="text" name="fax" tabindex="-1" autocomplete="off" /></label>
   </div>
@@ -72,6 +73,16 @@ import "../styles/components/Form.css";
 
   <div class="form-actions">
     <button type="submit" class="btn btn--blue ix-notch">Send enquiry</button>
-    <p class="form-note">Ajay replies to every enquiry personally. We use your details only to reply.</p>
+    <p class="form-note">Ajay replies to every enquiry personally. We use your details only to reply, and note which link brought you here.</p>
   </div>
 </form>
+
+<script>
+  import { attribution } from "../scripts/attribution";
+  for (const f of document.querySelectorAll<HTMLFormElement>("form.enquiry-form")) {
+    f.addEventListener("submit", () => {
+      const a = f.elements.namedItem("attribution") as HTMLInputElement | null;
+      if (a) a.value = attribution();
+    });
+  }
+</script>
