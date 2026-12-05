@@ -28,7 +28,7 @@ interface Props {
 
 const {
   title,
-  description = site.description,
+  description = site.metaDescription,
   pageKind = "content",
   markdown,
   schema = [],
@@ -36,7 +36,7 @@ const {
   noindex = false,
 } = Astro.props;
 
-const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | AI transformation firm`;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.metaTitle}`;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const ogImage = new URL("/og-intersect.jpg", site.url).href;
 const jsonLd = toJsonLd([...orgGraph(), ...schema]);
@@ -56,10 +56,10 @@ const here = Astro.url.pathname;
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="author" content="Ajay Rajnikanth" />
     <meta name="theme-color" content={isHome ? "#050a1f" : "#ffffff"} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
-    <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon-v2.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icon-v2-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon-v2.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
     <!-- Machine-readable versions of this site -->

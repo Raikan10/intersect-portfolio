@@ -24,10 +24,13 @@
   Access-Control-Allow-Origin: *
   Cross-Origin-Resource-Policy: cross-origin
 
+/icon-v2-512.png
+  Cross-Origin-Resource-Policy: cross-origin
+
 /og-intersect.jpg
   Cross-Origin-Resource-Policy: cross-origin
 
-/apple-touch-icon.png
+/apple-touch-icon-v2.png
   Cross-Origin-Resource-Policy: cross-origin
 
 https://:project.pages.dev/*

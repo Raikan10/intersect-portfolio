@@ -6,6 +6,10 @@ export const site = {
   name: "Intersect",
   url: "https://buildintersect.com",
   tagline: "We redesign how work gets done, then build the AI that runs it.",
+  // What Google shows under the homepage title: one plain sentence, under 160 characters.
+  metaTitle: "AI Transformation Firm, Coimbatore",
+  metaDescription:
+    "We redesign how sales, operations and finance run, then build the AI that does the routine work, on the software you already use.",
   description:
     "Intersect is an AI transformation firm. We work with leadership teams to redesign how work moves across sales, operations, finance and customer service, then build the AI systems that run it on the software they already use. Our work spans large enterprises and founder-led companies, in India first.",
   location: {
