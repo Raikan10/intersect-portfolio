@@ -1,0 +1,194 @@
+---
+// The AI readiness self-assessment, for people. The same questions and scoring
+// that the WebMCP tools give an assistant (src/data/assessment.ts). Scoring runs
+// in the browser; nothing is sent unless the visitor chooses to contact us.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { questions } from "../data/assessment";
+import { ladder, site } from "../data/site";
+import { breadcrumbs } from "../lib/schema";
+
+const description = "Nine questions, five minutes. Find where your company sits on the AI-native ladder and whether it is ready to move up. Scored on the page; nothing is sent.";
+const parts = [
+  { id: "ladder", title: "Where you are", intro: "One question for each level of the ladder. Answer for how the company works today, not how it is meant to work." },
+  { id: "readiness", title: "Whether you are ready to move", intro: "Four questions on what makes AI projects stick or stall." },
+] as const;
+---
+<BaseLayout title="AI Readiness Assessment" description={description} markdown="/assessment.md" schema={[
+  { "@type": "WebPage", "@id": `${site.url}/assessment/#page`, url: `${site.url}/assessment/`, name: "AI readiness assessment", description, isPartOf: { "@id": `${site.url}/#website` } },
+  breadcrumbs([{ name: "Home", path: "/" }, { name: "AI readiness assessment", path: "/assessment/" }]),
+]}>
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <span class="crumbs"><a href="/">Home</a><i class="ix-slash"></i>Assessment</span>
+        <h1>Where does your company stand with AI?</h1>
+        <p class="intro">Nine questions, about five minutes. You get your level on the AI-native ladder, what the next level looks like, and what is likely to hold you back. It is scored on this page and nothing is sent to us.</p>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <form class="assess" id="assess" novalidate>
+        {parts.map((part, pi) => (
+          <section class="assess__part" aria-labelledby={`part-${part.id}`}>
+            <header class="assess__parthead">
+              <span class="label">Part {pi + 1} of 2</span>
+              <h2 id={`part-${part.id}`}>{part.title}</h2>
+              <p>{part.intro}</p>
+            </header>
+            {questions.filter((q) => q.part === part.id).map((q) => (
+              <fieldset class="assess__q" id={`f-${q.id}`}>
+                <legend>
+                  <span class="label">{q.part === "ladder" ? `Level ${q.level} · ${q.topic}` : q.topic}</span>
+                  <span class="assess__question">{q.question}</span>
+                </legend>
+                <div class="assess__opts">
+                  {q.options.map((o) => (
+                    <label class="assess__opt">
+                      <input type="radio" name={q.id} value={o.key} required />
+                      <span>{o.text}</span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            ))}
+          </section>
+        ))}
+
+        <div class="assess__bar">
+          <span class="label" id="assess-progress" aria-live="polite">0 of {questions.length} answered</span>
+          <button type="submit" class="btn btn--blue ix-notch">See my result</button>
+        </div>
+        <noscript><p class="assess__noscript">The assessment needs JavaScript to score your answers. You can also <a class="link" href="/contact/">tell us about your company</a> and we will walk through it with you.</p></noscript>
+      </form>
+
+      <section class="assess-result" id="result" hidden tabindex="-1" aria-labelledby="result-h">
+        <span class="label">Your result</span>
+        <h2 id="result-h"><span data-r="level-num"></span> <span data-r="level-name"></span></h2>
+        <p class="assess-result__means" data-r="means"></p>
+
+        <ol class="assess-result__ladder" aria-label="The AI-native ladder">
+          {ladder.map((l, i) => (
+            <li data-step={i + 1}><span class="assess-result__num">0{i + 1}</span><span>{l.name}</span></li>
+          ))}
+        </ol>
+
+        <div class="assess-result__grid">
+          <div>
+            <span class="label">Next level</span>
+            <h3 data-r="next-name"></h3>
+            <p data-r="next-what"></p>
+            <p class="assess-result__step"><strong>First step.</strong> <span data-r="next-step"></span></p>
+          </div>
+          <div>
+            <span class="label">Readiness to move</span>
+            <h3><span data-r="ready-score"></span> <span class="assess-result__of">of 8</span></h3>
+            <p data-r="ready-band"></p>
+            <p data-r="gaps"></p>
+          </div>
+        </div>
+        <p class="assess-result__note" data-r="skipped" hidden></p>
+
+        <div class="assess-result__work">
+          <span class="label">Work like this</span>
+          <ul data-r="work"></ul>
+        </div>
+
+        <div class="assess-result__cta">
+          <p>Want a second opinion on the result? The first diagnostic is free: one problem, half a day, and a costed plan you keep.</p>
+          <a class="btn btn--blue ix-notch" href="/contact/" id="to-contact">Talk it through with us</a>
+          <button type="button" class="btn btn--ghost" id="again">Change my answers</button>
+        </div>
+        <p class="assess-result__source">The ladder is adapted from <a class="link" href="https://cisr.mit.edu/publication/2024_1201_EnterpriseAIMaturityModel_WeillWoernerSebastian" rel="noopener">MIT CISR's enterprise AI maturity research</a>.</p>
+      </section>
+    </div>
+  </main>
+</BaseLayout>
+
+<script>
+  import { questions, scoreAssessment } from "../data/assessment";
+
+  const form = document.getElementById("assess") as HTMLFormElement;
+  const result = document.getElementById("result") as HTMLElement;
+  const progress = document.getElementById("assess-progress")!;
+  const total = questions.length;
+  const $ = (k: string) => result.querySelector<HTMLElement>(`[data-r="${k}"]`)!;
+
+  const answers = () => Object.fromEntries(questions.map((q) => [q.id, (form.elements.namedItem(q.id) as RadioNodeList).value]).filter(([, v]) => v));
+  const update = () => {
+    const n = Object.keys(answers()).length;
+    progress.textContent = `${n} of ${total} answered`;
+  };
+  form.addEventListener("change", (e) => {
+    update();
+    const fs = (e.target as HTMLElement).closest("fieldset");
+    fs?.classList.remove("is-missing");
+  });
+
+  const titles: Record<string, string> = {};
+  fetch("/webmcp.json").then((r) => r.json()).then((d) => d.case_studies.forEach((c: any) => (titles[c.url] = c.title))).catch(() => {});
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const a = answers();
+    const missing = questions.filter((q) => !a[q.id]);
+    if (missing.length) {
+      for (const q of missing) document.getElementById(`f-${q.id}`)?.classList.add("is-missing");
+      progress.textContent = `${missing.length} still to answer`;
+      const first = document.getElementById(`f-${missing[0].id}`);
+      first?.scrollIntoView({ behavior: "smooth", block: "center" });
+      first?.querySelector("input")?.focus({ preventScroll: true });
+      return;
+    }
+    const r = scoreAssessment(a);
+    if (!r.ok) return;
+
+    $("level-num").textContent = r.level ? `Level ${r.level}:` : "";
+    $("level-name").textContent = r.level ? r.level_name : "Before the ladder";
+    $("means").textContent = r.level_means + (r.moving_into ? ` You are already moving into ${r.moving_into}.` : "");
+    result.querySelectorAll<HTMLElement>("[data-step]").forEach((li) => {
+      const s = Number(li.dataset.step);
+      li.classList.toggle("is-done", s <= r.level);
+      li.classList.toggle("is-next", s === r.level + 1);
+    });
+    if (r.next_level) {
+      $("next-name").textContent = r.next_level.name;
+      $("next-what").textContent = r.next_level.what_it_looks_like;
+      $("next-step").textContent = r.next_level.first_step;
+    } else {
+      $("next-name").textContent = "You are at the top";
+      $("next-what").textContent = "The work now is keeping models honest and spreading what works to more of the business.";
+      $("next-step").textContent = "Pick the process with the most exceptions and see whether a model can propose the plan.";
+    }
+    $("ready-score").textContent = r.readiness_score.split(" ")[0];
+    $("ready-band").textContent = r.readiness;
+    $("gaps").textContent = r.readiness_gaps.length ? `Watch: ${r.readiness_gaps.join(", ").toLowerCase()}.` : "";
+    const sk = $("skipped");
+    sk.hidden = !r.note_on_skipped_levels;
+    sk.textContent = r.note_on_skipped_levels ?? "";
+    const ul = $("work");
+    ul.replaceChildren(...r.example_case_studies.map((url) => {
+      const li = document.createElement("li");
+      const link = document.createElement("a");
+      link.className = "link";
+      link.href = new URL(url).pathname;
+      link.textContent = titles[url] ?? new URL(url).pathname.split("/").filter(Boolean).pop()!.replace(/-/g, " ");
+      li.append(link);
+      return li;
+    }));
+
+    // Offered to the contact form, only if the visitor goes there.
+    const summary = `AI readiness assessment: level ${r.level} (${r.level ? r.level_name : "before Record"})${r.moving_into ? `, moving into ${r.moving_into}` : ""}; readiness ${r.readiness_score}${r.readiness_gaps.length ? `; gaps: ${r.readiness_gaps.join(", ")}` : ""}.`;
+    try { sessionStorage.setItem("ix-assessment", summary); } catch {}
+
+    form.hidden = true;
+    result.hidden = false;
+    result.scrollIntoView({ behavior: "smooth", block: "start" });
+    result.focus({ preventScroll: true });
+  });
+
+  document.getElementById("again")?.addEventListener("click", () => {
+    result.hidden = true;
+    form.hidden = false;
+    form.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+</script>

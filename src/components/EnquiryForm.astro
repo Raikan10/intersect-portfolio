@@ -80,6 +80,12 @@ import "../styles/components/Form.css";
 <script>
   import { attribution } from "../scripts/attribution";
   for (const f of document.querySelectorAll<HTMLFormElement>("form.enquiry-form")) {
+    // Bring over the visitor's assessment result, if they just took it. They can edit or delete it.
+    try {
+      const a = sessionStorage.getItem("ix-assessment");
+      const need = f.elements.namedItem("need") as HTMLTextAreaElement | null;
+      if (a && need && !need.value) need.value = `\n\n${a}`;
+    } catch {}
     f.addEventListener("submit", () => {
       const a = f.elements.namedItem("attribution") as HTMLInputElement | null;
       if (a) a.value = attribution();
