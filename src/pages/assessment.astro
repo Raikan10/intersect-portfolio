@@ -153,7 +153,7 @@ const parts = [
     if (r.next_level) {
       $("next-name").textContent = r.next_level.name;
       $("next-what").textContent = r.next_level.what_it_looks_like;
-      $("next-step").textContent = r.next_level.first_step;
+      $("next-step").textContent = r.next_level.first_step.replace(/([^.!?])$/, "$1.");
     } else {
       $("next-name").textContent = "You are at the top";
       $("next-what").textContent = "The work now is keeping models honest and spreading what works to more of the business.";

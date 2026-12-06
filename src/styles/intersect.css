@@ -578,7 +578,8 @@ a.ba__row:hover::after { transform: translateX(4px); }
 .assess-result__work ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
 .assess-result__work a::first-letter { text-transform: uppercase; }
 .assess-result__cta { margin-top: 40px; padding: clamp(24px, 4vw, 40px); border-radius: 10px; background: var(--mist); display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
-.assess-result__cta p { flex: 1 1 100%; font-size: 19px; max-width: 56ch; }
+.assess-result__cta p { flex: 1 1 100%; max-width: none; font-size: 19px; text-wrap: pretty; }
+.assess-result__cta p + .btn { margin-top: 4px; }
 .assess-result__source { margin-top: 24px; font-size: 15px; color: var(--slate); }
 @media (max-width: 720px) {
   .assess-result__grid { grid-template-columns: 1fr; }
