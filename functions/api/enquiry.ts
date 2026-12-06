@@ -18,9 +18,11 @@ interface KV {
 
 interface Env {
   ENQUIRIES: KV;
+  // intersect-lead-mail Worker (workers/lead-mail): emails Ajay about each enquiry.
+  LEADMAIL?: { fetch(input: string, init?: RequestInit): Promise<Response> };
 }
 
-type Ctx = { request: Request; env: Env };
+type Ctx = { request: Request; env: Env; waitUntil(p: Promise<unknown>): void };
 
 const FIELDS = {
   name: 120,
@@ -128,7 +130,25 @@ function parseAttribution(v: unknown) {
   try { const o = JSON.parse(v); return o && typeof o === "object" ? o : undefined; } catch { return undefined; }
 }
 
-export const onRequestPost = async ({ request, env }: Ctx) => {
+// A plain-text email Ajay can read on a phone and reply to directly.
+function leadEmail(r: Record<string, any>) {
+  const a = r.meta?.attribution ?? {};
+  const touch = (t: any) => t ? [t.ref ?? "direct", t.utm ? Object.entries(t.utm).map(([k, v]) => `${k}=${v}`).join(" ") : "", `landed on ${t.landing}`].filter(Boolean).join(", ") : "";
+  const fields = [["Name", r.name], ["Company", r.company], ["Role", r.role], ["Email", r.email], ["Phone", r.phone], ["Website", r.website], ["Team size", r.team_size], ["Systems", r.systems], ["Timeline", r.timeline], ["Location", r.location], ["How they heard", r.source]]
+    .filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`);
+  const meta = [
+    `Sent by: ${r.submitted_by === "agent" ? `an AI assistant (${r.agent ?? "unnamed"}), consent: ${r.consent ?? r.user_consent}` : "the person, on the contact form"}`,
+    a.first ? `First came from: ${touch(a.first)}` : "",
+    a.last ? `This visit from: ${touch(a.last)}` : "",
+    a.pages?.length ? `Pages this visit: ${a.pages.join(" > ")}` : "",
+    r.meta?.country ? `Country: ${r.meta.country}` : "",
+    `Enquiry id: ${r.id}`,
+  ].filter(Boolean);
+  const who = r.name || r.email || r.phone;
+  return { subject: `New enquiry: ${who}${r.company ? `, ${r.company}` : ""}`, text: [r.need, "", ...fields, "", ...meta].join("\n"), replyTo: r.email };
+}
+
+export const onRequestPost = async ({ request, env, waitUntil }: Ctx) => {
   const type = request.headers.get("Content-Type") ?? "";
   const isForm = type.includes("application/x-www-form-urlencoded");
   const fail = (error: string, status = 400) => (isForm ? redirect("/contact/?error=1") : json({ ok: false, error }, status));
@@ -199,6 +219,11 @@ export const onRequestPost = async ({ request, env }: Ctx) => {
     });
   } catch {
     return fail("We could not take this right now. Please email hello@buildintersect.com instead.", 503);
+  }
+
+  // The enquiry is saved; the email is a notification and must never fail the request.
+  if (env.LEADMAIL) {
+    waitUntil(env.LEADMAIL.fetch("https://lead-mail/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(leadEmail(record)) }).catch(() => {}));
   }
 
   return isForm ? redirect("/contact/thanks/") : json({ ok: true, id });
