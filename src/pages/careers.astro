@@ -5,7 +5,7 @@ import { breadcrumbs } from "../lib/schema";
 import AsciiMark from "../components/AsciiMark.astro";
 
 const role = roles[0];
-const description = `${site.name} is hiring Forward Deployed Engineers: engineers who sit with founder-run businesses, find what they need and ship it. Coimbatore only, for now. Email ${site.hiringEmail}.`;
+const description = `${site.name} is hiring Forward Deployed Engineers: engineers who sit with founder-run businesses, find what they need and ship it. Email ${site.hiringEmail}.`;
 const mailto = `mailto:${site.hiringEmail}?subject=${encodeURIComponent(role.title)}`;
 const jobPosting = {
   "@type": "JobPosting",
@@ -25,10 +25,9 @@ const jobPosting = {
         <span class="crumbs"><a href="/">Home</a><i class="ix-slash"></i>Careers</span>
         <h1>We're hiring Forward Deployed Engineers.</h1>
         <p class="intro">{role.summary}</p>
-        <p class="careers-where"><strong>Coimbatore only, for now.</strong> {role.whereNote}</p>
         <div class="actions ixnote">
           <a class="btn btn--blue ix-notch" href={mailto}>Email {site.hiringEmail}</a>
-          <span class="tag tag--plain">{role.where}</span>
+          <span class="tag tag--plain">Location: {role.where}</span>
         </div>
       </div>
     </section>
@@ -67,7 +66,7 @@ const jobPosting = {
       <div class="wrap close--art">
         <div>
           <h2>Built something people use?</h2>
-          <p>Tell us about it. A few lines and a link are enough to start. For now, only if you live in Coimbatore.</p>
+          <p>Tell us about it. A few lines and a link are enough to start.</p>
           <div class="actions"><a class="btn btn--white ix-notch" href={mailto}>{site.hiringEmail}</a></div>
         </div>
         <AsciiMark class="close__art" cell={13} />

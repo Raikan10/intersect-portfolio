@@ -424,7 +424,6 @@ a.proof__item:hover span { color: #fff; }
 .ixgrid a.rowh { text-decoration: none; }
 .ixgrid a.rowh:hover { color: var(--cobalt); }
 .page-head .actions.ixnote { margin-top: 32px; }
-.careers-where { margin-top: 18px; max-width: 58ch; padding: 14px 18px; border-left: 2px solid var(--ink); background: var(--mist); color: var(--ink); font-size: 16px; }
 
 /* before / after table */
 .ba { border-top: 1px solid var(--ink); }
