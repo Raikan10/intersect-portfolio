@@ -388,7 +388,9 @@ export const roles = [
   {
     id: "forward-deployed-engineer",
     title: "Forward Deployed Engineer",
-    where: "India, on site with clients much of the week",
+    where: "Coimbatore only, for now",
+    whereNote:
+      "We are hiring only people who live in Coimbatore. The work is in person, at our office and on site with clients most of the week, so we are not considering remote applications or applications from other cities.",
     summary:
       "You walk into a distributor, a store chain, a hospital or a factory, work out what someone actually needs, and ship software that works, usually that week. You build with AI tools every day, and you build on the systems the business already runs.",
     work: [
@@ -408,7 +410,7 @@ export const roles = [
 ];
 
 export const hiringSteps = [
-  { name: "Write to us", body: "A few lines on something you built that people actually use, with a link to the code or a demo." },
+  { name: "Write to us", body: "A few lines on something you built that people actually use, with a link to the code or a demo. Say where in Coimbatore you are based." },
   { name: "A short call", body: "Thirty minutes with Ajay about the work you have done and the work we do." },
   { name: "A build task", body: "A real problem from one of our businesses, with the real data replaced by fake data. Ask us questions; that is part of it." },
   { name: "Show us", body: "Walk us through what you built, as if we were the client." },

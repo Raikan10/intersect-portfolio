@@ -14,7 +14,7 @@ export const GET: APIRoute = () => {
     "",
     r.summary,
     "",
-    `- Where: ${r.where}`,
+    `- Where: ${r.where}. ${r.whereNote}`,
     `- Apply: email ${site.hiringEmail}`,
     "",
     "## The work",
