@@ -22,6 +22,9 @@ export const site = {
   areaServed: ["India", "Worldwide"],
   email: "hello@buildintersect.com",
   hiringEmail: "hiring@buildintersect.com",
+  // Company page. The footer and the organisation schema link here.
+  linkedinCompany: "https://www.linkedin.com/company/buildintersect",
+  // Ajay's own profile. The founder schema and the about page link here.
   linkedin: "https://www.linkedin.com/in/ajay-rajnikanth/",
   github: "https://github.com/raikan10",
   updated: "2026-12-02",

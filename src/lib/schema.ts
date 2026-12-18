@@ -25,6 +25,7 @@ export function orgGraph() {
       slogan: site.tagline,
       email: site.email,
       founder: { "@id": ids.person },
+      sameAs: [site.linkedinCompany],
       address: {
         "@type": "PostalAddress",
         addressLocality: site.location.city,

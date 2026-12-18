@@ -128,7 +128,7 @@ export function contactMd() {
     "",
     `- Enquiry form: ${abs("/contact/")}`,
     `- Email: ${site.email}`,
-    `- LinkedIn: ${site.linkedin}`,
+    `- LinkedIn: ${site.linkedinCompany} (company), ${site.linkedin} (Ajay Rajnikanth, founder)`,
     "- Where: based in Coimbatore, Tamil Nadu; on site across India, and remote for the UK and Europe",
     "",
     "Start with one line on the task that costs your team the most hours. The first AI readiness assessment has no fee.",
