@@ -4,11 +4,12 @@
 // shared secret; anything without the secret is ignored.
 //
 // Setup (once):
-// 1. script.google.com > New project, signed in as your buildintersect.com account.
+// 1. script.google.com > New project, signed in as the buildintersect.com account.
 //    Paste this file in, replacing everything.
-// 2. Project Settings > Script properties > Add: SECRET = (the value Claude gives you).
+// 2. Run setup() once. It makes a random SECRET, keeps it in Script properties
+//    and prints it to the log; put that value in the Pages secret LEAD_HOOK_SECRET.
 // 3. Deploy > New deployment > Web app. Execute as: Me. Who has access: Anyone.
-//    Authorize when asked, then copy the Web app URL (ends in /exec).
+//    Put the Web app URL (ends in /exec) in the Pages variable LEAD_HOOK_URL.
 const TO = "hello@buildintersect.com";
 
 function doPost(e) {
@@ -20,6 +21,18 @@ function doPost(e) {
   if (/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(body.replyTo || "")) opts.replyTo = body.replyTo;
   GmailApp.sendEmail(TO, String(body.subject || "New enquiry").slice(0, 200), String(body.text || "").slice(0, 20000), opts);
   return reply({ ok: true });
+}
+
+function setup() {
+  const props = PropertiesService.getScriptProperties();
+  let secret = props.getProperty("SECRET");
+  if (!secret) {
+    secret = Utilities.getUuid().replace(/-/g, "") + Utilities.getUuid().replace(/-/g, "");
+    props.setProperty("SECRET", secret);
+  }
+  // Touch Gmail so the authorization prompt asks for send permission now.
+  GmailApp.getAliases();
+  console.log("SECRET=" + secret);
 }
 
 function reply(o) {
