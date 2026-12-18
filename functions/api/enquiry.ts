@@ -18,8 +18,10 @@ interface KV {
 
 interface Env {
   ENQUIRIES: KV;
-  // intersect-lead-mail Worker (workers/lead-mail): emails Ajay about each enquiry.
-  LEADMAIL?: { fetch(input: string, init?: RequestInit): Promise<Response> };
+  // Google Apps Script web app on the Workspace account (workspace/lead-mail.gs):
+  // emails hello@buildintersect.com about each enquiry. Secret, set in Pages.
+  LEAD_HOOK_URL?: string;
+  LEAD_HOOK_SECRET?: string;
 }
 
 type Ctx = { request: Request; env: Env; waitUntil(p: Promise<unknown>): void };
@@ -222,8 +224,8 @@ export const onRequestPost = async ({ request, env, waitUntil }: Ctx) => {
   }
 
   // The enquiry is saved; the email is a notification and must never fail the request.
-  if (env.LEADMAIL) {
-    waitUntil(env.LEADMAIL.fetch("https://lead-mail/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(leadEmail(record)) }).catch(() => {}));
+  if (env.LEAD_HOOK_URL && env.LEAD_HOOK_SECRET) {
+    waitUntil(fetch(env.LEAD_HOOK_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ secret: env.LEAD_HOOK_SECRET, ...leadEmail(record) }) }).catch(() => {}));
   }
 
   return isForm ? redirect("/contact/thanks/") : json({ ok: true, id });
