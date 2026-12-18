@@ -19,7 +19,7 @@ function doPost(e) {
   if (!secret || body.secret !== secret) return reply({ ok: false });
   const opts = { name: "Intersect website" };
   if (/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(body.replyTo || "")) opts.replyTo = body.replyTo;
-  GmailApp.sendEmail(TO, String(body.subject || "New enquiry").slice(0, 200), String(body.text || "").slice(0, 20000), opts);
+  MailApp.sendEmail(TO, String(body.subject || "New enquiry").slice(0, 200), String(body.text || "").slice(0, 20000), opts);
   return reply({ ok: true });
 }
 
@@ -30,8 +30,8 @@ function setup() {
     secret = Utilities.getUuid().replace(/-/g, "") + Utilities.getUuid().replace(/-/g, "");
     props.setProperty("SECRET", secret);
   }
-  // Touch Gmail so the authorization prompt asks for send permission now.
-  GmailApp.getAliases();
+  // Ask for the send-only permission now (MailApp cannot read the inbox).
+  MailApp.getRemainingDailyQuota();
   console.log("SECRET=" + secret);
 }
 
